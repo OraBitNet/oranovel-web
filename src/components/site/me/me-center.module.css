@@ -1,0 +1,136 @@
+/* 「我的」页外壳：身份卡与链接按钮。
+ *
+ * 布局在 styles/me.module.css，这里只放身份卡区域与「用 Link 冒充按钮」的
+ * 样式。后者是必要的：Arc 的 Button 是 <button>，不接受 href，而充值、会员、
+ * 创作台、个人主页四个入口要的是导航语义（可中键新开、可被爬虫识别），
+ * 所以用 Link + 与 Arc 按钮同规格的 CSS。
+ */
+
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.page > * {
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------ 身份卡 */
+
+/* 三档：单列 → 头像+信息两列（操作换行）→ 三列（操作靠右）。
+ * 直接写 auto 1fr auto 会在 390px 把按钮压扁，所以必须分档。 */
+.identity {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 720px) {
+  .identity {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-5);
+  }
+
+  .identityActions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .identity {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .identityActions {
+    grid-column: auto;
+    justify-self: end;
+  }
+}
+
+.identityMain {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  color: var(--foreground);
+}
+
+.handle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.bio {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.metaRow {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.identityActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------- Link 按钮（Arc 规格） */
+
+/* 与 Arc 的 Button 同高同圆角同字号，只是标签元素换成 <a>。 */
+
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-md);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.primaryLink:hover {
+  background: var(--accent-strong);
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.quietLink:hover {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}

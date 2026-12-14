@@ -1,0 +1,44 @@
+# 行尾统一为 LF。仓库里所有文本文件入库即 LF，
+# 这条规则让不同系统检出的结果一致，也避免 lint / typecheck / build
+# 在 CI 上因 CRLF 与本地不一致而结果漂移。
+* text=auto eol=lf
+
+# 明确标为文本的文件类型（覆盖 * text=auto 未能识别的）
+*.ts         text eol=lf
+*.tsx        text eol=lf
+*.mjs        text eol=lf
+*.js         text eol=lf
+*.css        text eol=lf
+*.scss       text eol=lf
+*.json       text eol=lf
+*.md         text eol=lf
+*.mdx        text eol=lf
+*.yml        text eol=lf
+*.yaml       text eol=lf
+*.svg        text eol=lf
+Makefile     text eol=lf
+Dockerfile   text eol=lf
+Caddyfile    text eol=lf
+.env.example    text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+.gitkeep       text eol=lf
+
+# 二进制：不做行尾转换。显式 -text 覆盖 * text=auto 的兜底，
+# 保证这些文件绝不参与行尾规范化。
+*.ico   binary -text
+*.png   binary -text
+*.jpg   binary -text
+*.jpeg  binary -text
+*.gif   binary -text
+*.webp  binary -text
+*.avif  binary -text
+*.pdf   binary -text
+*.zip   binary -text
+*.gz    binary -text
+*.tar   binary -text
+*.woff  binary -text
+*.woff2 binary -text
+*.ttf   binary -text
+*.eot   binary -text
+*.otf   binary -text

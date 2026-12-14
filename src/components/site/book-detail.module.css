@@ -1,0 +1,70 @@
+/* Book detail: a cover and a text column, then the table of contents. */
+
+.crumb {
+  color: var(--text-muted);
+}
+
+.crumb:hover {
+  color: var(--foreground);
+}
+
+.sep {
+  margin: 0 var(--space-2);
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-5);
+}
+
+.coverImage {
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 280px;
+  flex: 1;
+  max-width: 62ch;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.author {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.author:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.synopsis {
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.actions {
+  margin-top: var(--space-2);
+}
+
+.tocSection {
+  margin-top: var(--space-12);
+}
+
+.tocBody {
+  margin-top: var(--space-2);
+}

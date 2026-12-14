@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/*
+ * 语义化颜色变量：组件里只用 --background / --foreground / --text-secondary /
+ * --border 等角色变量，不直接写 hex 或 Tailwind 调色板，暗色模式只改这一处。
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --surface: #ffffff;
+  --surface-muted: #f6f6f6;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --border: #e5e5e5;
+  --accent: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --surface: #111111;
+    --surface-muted: #171717;
+    --text-secondary: #a3a3a3;
+    --text-muted: #8a8a8a;
+    --border: #262626;
+    --accent: #ededed;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}

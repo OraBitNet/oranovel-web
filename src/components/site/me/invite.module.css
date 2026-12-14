@@ -1,0 +1,86 @@
+/* 邀请 Tab：邀请链接卡、数据格、佣金明细表。 */
+
+.body {
+  display: grid;
+  gap: var(--space-6);
+  padding-top: var(--space-2);
+}
+
+.body > * {
+  min-width: 0;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.note {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* ------------------------------------------------------------ 顶部区块 */
+
+/* 邀请链接与邀请数据是两段有先后顺序的信息，纵向堆叠：先拿到链接，
+   再看它带来了什么。并排会让长链接被挤成一条窄缝。 */
+.top {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* ------------------------------------------------------------ 邀请链接 */
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* ------------------------------------------------------------ 数据格 */
+
+.stats {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: stretch;
+}
+
+/* ------------------------------------------------------------ 佣金表 */
+
+/* 宽表在自己的容器里横向滚，永远不把页面撑宽。 */
+.tableScroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}

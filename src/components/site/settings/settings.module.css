@@ -1,0 +1,329 @@
+/* 设置页：Arc 式左栏导航 + 右侧内容区。
+ *
+ * 宽屏才是两栏；窄屏把导航折成可横向滚动的一行，内容照常铺满。
+ * 页面容器由 SiteShell 的 .main 提供（1120px），这里不再套一层 gutter。
+ */
+
+.page {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.identityText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  color: var(--foreground);
+}
+
+.handle {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.navLink:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.navLink[aria-current="page"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* 选中底色：独立一层，由 Motion 在分区间平移。 */
+.navMarker {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-muted);
+}
+
+.navLabel {
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .aside {
+    position: sticky;
+    top: 84px;
+  }
+
+  .nav {
+    display: grid;
+    gap: 2px;
+    padding-bottom: 0;
+    border-bottom: 0;
+    overflow: visible;
+  }
+
+  .navLink {
+    border-radius: var(--radius-control);
+  }
+}
+
+.content {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+  max-width: 720px;
+  /* 给底部保存条留出呼吸空间：它悬浮在内容之上，不该盖住最后一组控件。 */
+  padding-bottom: var(--space-12);
+}
+
+/* ------------------------------------------------------------ 分区骨架 */
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.subheading {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* 一组设置：一个边框容器，行间一条发丝线，不给每行套卡片。 */
+.group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--surface);
+}
+
+.groupBody {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.groupBody + .groupBody {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* 跟在若干条 .row / 列表之后的内容块：前面的兄弟节点类型不固定，
+   用显式类补分隔线，而不是继续堆 + 选择器。 */
+.divided {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: var(--space-4) var(--space-6);
+}
+
+.row + .row {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rowText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.rowHint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+@media (max-width: 560px) {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ------------------------------------------------------------ 表单与反馈 */
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 480px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.notice {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------ 底部保存条 */
+
+/* 悬浮层负责定位与入场动画，条本身只负责外观：把 transform 留给 Motion，
+ * 否则 translateX(-50%) 的居中会被动画覆盖。 */
+.saveBarLayer {
+  position: fixed;
+  right: 0;
+  bottom: var(--space-6);
+  left: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-4);
+  pointer-events: none;
+}
+
+.saveBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(560px, 100%);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+  pointer-events: auto;
+}
+
+.saveBarText {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+}
+
+.saveHint {
+  display: none;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 720px) {
+  .saveHint {
+    display: inline-flex;
+  }
+}
+
+.saveBarActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 560px) {
+  .saveBarLayer {
+    bottom: var(--space-4);
+  }
+
+  .saveBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .saveBarActions {
+    justify-content: flex-end;
+  }
+}

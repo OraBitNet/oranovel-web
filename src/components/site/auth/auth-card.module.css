@@ -1,0 +1,391 @@
+/* 卡片内的共用结构：步骤容器、标题、表单、次级文字按钮、重发倒计时。
+ *
+ * 两个卡片（登录 / 注册）共用这些类，避免各自写一份几乎相同的排布。
+ */
+
+.card {
+  container: auth-card / inline-size;
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.track {
+  position: relative;
+}
+
+.step {
+  display: grid;
+  min-width: 0;
+  padding: var(--space-8);
+}
+
+.heading {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.heading h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+.heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+
+.address {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* 登录方式分段控件：与标题之间留一段呼吸，把它和表单分开。 */
+.segment {
+  margin-bottom: var(--space-5);
+}
+
+.fieldGroup {
+  display: grid;
+  min-width: 0;
+}
+
+.wide {
+  width: 100%;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+
+.divider::before,
+.divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
+/* 次级文字按钮：切换登录方式、改邮箱、重发验证码。
+ * 它们都是同一层级的「换一条路」，因此保持同一个形态。 */
+.textButton {
+  display: inline-flex;
+  min-height: var(--control-height-sm);
+  align-items: center;
+  justify-self: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-3);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.textButton:active:not([aria-disabled="true"]) {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.textButton[aria-disabled="true"] {
+  color: var(--text-muted);
+  font-weight: 400;
+  cursor: default;
+}
+
+/* 行内可点文字：例如「验证码发到 xxx，点此修改」。 */
+.inlineButton {
+  border: 0;
+  border-radius: 4px;
+  padding: 0;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+.inlineButton:hover {
+  text-decoration-color: currentColor;
+}
+
+/* 重发倒计时：数字滚动，等宽字形避免宽度抖动。 */
+.resendLabel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  white-space: nowrap;
+}
+
+.time {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeColumn {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.timeColumn > span {
+  display: inline-block;
+}
+
+/* 成功面板：勾选环与标题。 */
+.success {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-6);
+  overflow: visible;
+  color: var(--success);
+}
+
+.details {
+  display: grid;
+  margin: 0 0 var(--space-6);
+  border-top: 1px solid var(--border);
+  padding: 0;
+}
+
+.details div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.details dt {
+  color: var(--text-secondary);
+}
+
+.details dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* 服务端 / 网络错误：就地一行，不弹 toast。 */
+.alert {
+  margin-bottom: var(--space-4);
+}
+
+/* 仅在屏幕阅读器里播报的状态行。 */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.note {
+  margin: var(--space-4) 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+}
+
+.noteLink {
+  margin: 0 var(--space-1);
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+.noteLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* 字段级错误：Arc 的 Input 自带提示行，这里的两个例外是
+ * 没有自描述的控件（确认密码走 PasswordField）与 Checkbox。 */
+.fieldError {
+  margin: var(--space-1) 0 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* 重发与改邮箱并排：两个都是「离开当前步骤」的动作，但不是主操作。 */
+.resendRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* 成功面板里的兜底链接：整页跳转被拦截时还能手动继续。 */
+.linkButton {
+  display: inline-flex;
+  min-height: var(--control-height-sm);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-4);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.linkButton:active {
+  background: var(--surface-muted);
+}
+
+@container auth-card (max-width: 520px) {
+  .step {
+    padding: var(--space-6);
+  }
+}
+
+@container auth-card (max-width: 380px) {
+  .step {
+    padding-inline: var(--space-5);
+  }
+
+  .heading h1 {
+    font-size: var(--text-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textButton,
+  .inlineButton {
+    transition: none;
+  }
+}
+
+/* 其它登录方式：第三方按钮与次级文字动作。 */
+.alternatives {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sso {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ssoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* 第三方按钮长成 Arc 次级按钮的样子：同样的高度、边框与圆角，
+ * 但它必须是 <a>，因为要整页跳转。 */
+.ssoLink {
+  display: inline-flex;
+  min-height: var(--control-height-md);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-3);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ssoLink:active {
+  background: var(--surface-muted);
+}
+
+.secondaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.secondaryActions .textButton {
+  margin-top: 0;
+}
+
+/* OAuth 同意页：说明段与协议版本摘要。
+   与表单页共用一张卡片，因此样式也放在这里，避免再开一个只有五个类的模块。 */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.legalBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+
+.legalLine {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}

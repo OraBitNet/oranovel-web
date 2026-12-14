@@ -1,0 +1,38 @@
+# 前端站点：由 Caddy 终结 TLS 并反代 Next。
+#   - ORANOVEL_WEB_DOMAIN 填真实域名时走自动 HTTPS；
+#   - 留空则只有 http://localhost 本地调试入口。
+#
+# 注意：页面里没有任何指向 API 的代理规则。浏览器直连 API 子域（由 API 侧的
+# CORS 放行），Next 的服务端取数走 API_INTERNAL_URL。加一层 /api 反代会让
+# Cookie 域、Origin 校验与限流来源 IP 同时变得含糊，问题被藏到上线之后。
+{
+	admin off
+	email {$ORANOVEL_ACME_EMAIL:admin@example.com}
+}
+
+# 本地调试入口（无域名、无证书）
+http://localhost:80, http://127.0.0.1:80 {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+# 正式域名：自动申请证书。ORANOVEL_WEB_DOMAIN 必须非空且可解析。
+https://{$ORANOVEL_WEB_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Next 的静态资源带内容哈希，可以永久缓存。
+	@immutable path /_next/static/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# 后台与账户页不许被中间层缓存。
+	@private path /admin/* /me* /studio/* /recharge*
+	header @private Cache-Control "private, no-store"
+}

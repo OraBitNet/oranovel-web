@@ -1,0 +1,39 @@
+/* 支付结果提示的外层与内联动作。 */
+
+.wrap {
+  margin-top: var(--space-4);
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  margin-top: var(--space-3);
+}
+
+.linkButton {
+  display: inline-flex;
+  min-height: var(--control-height-sm);
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-3);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.linkButton:active {
+  background: var(--surface-muted);
+}

@@ -1,0 +1,436 @@
+/* Public site shell and page layouts.
+ *
+ * Layout only: spacing, column widths, sticky bars. Every colour, border,
+ * radius and type size comes from an Arc token, so both themes work without
+ * a second stylesheet.
+ */
+
+.shell {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: 60px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.brand {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  white-space: nowrap;
+}
+
+/* 导航可以压缩并横向滚动；右侧动作固定宽度，否则窄屏上两者会重叠。 */
+.nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.navLink:hover,
+.navLink[data-active] {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.headerActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* A navigation styled like a quiet button. It is a link, so it must stay an
+ * anchor; only the box is borrowed from the control vocabulary. */
+.quietLink {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.quietLink:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.primaryLink {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.primaryLink:hover {
+  background: var(--accent-strong);
+}
+
+/* ---------------------------------------------------------------- body */
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-6) var(--space-16);
+}
+
+/* 阅读页：目录栏与正文并排需要空间，同时压缩顶部留白 —— 读者进来是为了
+ * 立刻看到字，不是为了看页面标题上方的空气。 */
+.mainReader {
+  max-width: 1360px;
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-10);
+}
+
+/* 阅读页把顶栏与页脚一起放宽到同一个 1360，否则 logo 会比目录栏左移一百多
+ * 像素，滚动时像两套栅格。 */
+.shell[data-reading] .headerInner,
+.shell[data-reading] .footerInner {
+  max-width: 1360px;
+}
+
+/* 码字台：工作台形态。顶栏放宽到与稿纸同一个栅格，main 去掉上内边距，
+ * 让工具条直接贴在顶栏下面吸顶；页脚整块让位。 */
+.mainWriter {
+  max-width: 1180px;
+  padding-top: 0;
+  padding-bottom: var(--space-6);
+}
+
+.shell[data-writing] .headerInner,
+.shell[data-writing] .footerInner {
+  max-width: 1180px;
+}
+
+.shell[data-writing] .footer {
+  display: none;
+}
+
+/* 页脚右侧给悬浮听书胶囊留位：它固定在右下角，会压住最后两个页脚链接。 */
+.shell[data-reading] .footerInner {
+  padding-right: 6rem;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-8) var(--space-6);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1120px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.footerLinks a:hover {
+  color: var(--foreground);
+}
+
+/* ---------------------------------------------------------------- rhythm */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.stackLoose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.pageTitle {
+  font-size: var(--text-3xl);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.secondary {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* Cards share edges: equal heights, a real gap between, outer edges flush. */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: stretch;
+}
+
+.gridWide {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.gridTight {
+  gap: var(--space-2);
+}
+
+/* Divider-only list: rows share edges, one hairline between. */
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.rows > * + * {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rowLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.rowLink:hover {
+  color: var(--accent);
+}
+
+/* A bordered group. Never nested inside another surface. */
+.panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  padding: var(--space-6);
+}
+
+/* Three-pane: content on the left, a sticky aside on the right. */
+.split {
+  display: grid;
+  gap: var(--space-10);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+  }
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .aside {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+/* Cover art frame: a 3:4 box a fill image covers. */
+.cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-surface) - var(--space-3));
+  background: var(--surface-muted);
+  flex-shrink: 0;
+}
+
+.coverSm {
+  width: 64px;
+  height: 86px;
+}
+
+.coverMd {
+  width: 112px;
+  height: 150px;
+}
+
+.coverLg {
+  width: 172px;
+  height: 230px;
+}
+
+.coverFallback {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+/* Rank number in list rows: fixed width so titles align. */
+.rank {
+  width: 2ch;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+}
+
+/* Chapter body. Measure and leading carry it; no decoration. */
+.prose {
+  font-size: var(--text-lg);
+  line-height: 1.95;
+}
+
+.prose > p + p {
+  margin-top: 1.15em;
+}
+
+/* Filter strip that scrolls instead of wrapping on narrow screens. */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pagination row: centred, wraps on phones. */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Error text under a form. Pair with Arc's Input `error` prop where possible. */
+.formError {
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+/* Two-column form: label column is fixed, controls stretch. */
+.formGrid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 720px) {
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Spacing helpers used by pages that compose several regions. Kept here so a
+ * page never invents its own margins. */
+.spaced {
+  margin-top: var(--space-4);
+}
+
+.spacedSm {
+  margin-top: var(--space-3);
+}
+
+.rowTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+}
+
+/* Chapter number column in the TOC: wider than a rank, tabular. */
+.tocNo {
+  width: 4ch;
+  text-align: right;
+}

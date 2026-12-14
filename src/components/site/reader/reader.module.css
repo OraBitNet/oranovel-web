@@ -1,0 +1,1209 @@
+/* Reader: chrome, paper surface, paragraph interactions, audio player.
+ *
+ * 结构上分两层：
+ *   1. 阅读器外壳（工具条、目录栏、设置）跟着站点走，永远用 Arc 的中性色；
+ *   2. 正文纸面（.article）自带 paper / plain / night 三套变量 —— 夜间模式只
+ *      染纸面，不染工具条，否则搜索框、抽屉这些 Arc 组件会停在亮色上打架。
+ *
+ * 排版旋钮全部走 CSS 变量（--rd-*），由 ReaderShell 内联到根节点：
+ * 字号、行高、栏宽、字体四件事改一个变量就够，不需要重新渲染正文。
+ */
+
+.reader {
+  --rd-fs: 18px;
+  --rd-lh: 1.95;
+  --rd-measure: 800px;
+  --rd-font: var(--font-body);
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------- 工具条 */
+
+.toolbar {
+  position: sticky;
+  /* 站点顶栏是 60px 固定高度，工具条紧贴其下，滚动时两层一起吸顶。 */
+  top: 60px;
+  z-index: 15;
+  border-bottom: 1px solid var(--border);
+  /* 不透明：目录栏在正文很短时会从工具条下方滑过，半透明会把这层叠影
+   * 显示出来，看着像渲染错误。 */
+  background: var(--background);
+}
+
+.toolbarInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 52px;
+}
+
+.toolbarSide {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toolbarSide[data-align="end"] {
+  justify-content: flex-end;
+}
+
+.toolbarTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbarTitle b {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.toolbarNo {
+  margin-right: var(--space-2);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 返回作品页的书名：桌面上是工具条左端的常驻入口，手机上让位给目录按钮。 */
+.chapterBack {
+  max-width: 220px;
+  overflow: hidden;
+  padding: 0 var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapterBack:hover {
+  color: var(--foreground);
+}
+
+/* 目录入口：桌面带文字（图标按钮不说明「目录」这件事），手机只留图标 ——
+ * 手机上它还会出现在底部操作条里，工具条不必重复占宽。 */
+.tocButton {
+  display: inline-flex;
+  flex: none;
+  height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.tocButton:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.tocButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.percent {
+  min-width: 3.5ch;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 两种「按屏宽显示」的开关。用 display 而不是条件渲染，避免首帧闪烁。
+ * 这几条必须排在使用它的组件类之后，否则同权重的 display 会被覆盖。 */
+
+/* 图标按钮：40×40 的命中区，视觉上只有 32 的方块。 */
+.iconButton {  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.iconButton:hover:not(:disabled) {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.iconButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.iconButton[data-active] {
+  background: var(--accent-subtle);
+  color: var(--foreground);
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 阅读进度：贴在工具条下沿，滚动时连续变化，不做动画（会滞后于手指）。 */
+.progressTrack {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: transparent;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 80ms linear;
+}
+
+/* --------------------------------------------------------------- 版面 */
+
+.body {
+  display: grid;
+  flex: 1;
+  /* 目录不参与栅格：正文在视口中居中，而不是在「扣掉左栏之后」居中。 */
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: var(--space-6);
+}
+
+.column {
+  /* 纸张左右留白同时参与卡片宽度与 .article 内边距：--rd-measure 表示文字列宽，
+   * 卡片比它多出两侧留白，滑杆读数与真实行宽一致。 */
+  --rd-pad-x: clamp(1.25rem, 5vw, 3.5rem);
+  width: 100%;
+  /* 栏宽在所有屏宽都生效：834px 的平板上如果不设上限，一行会排到 44 个字，
+   * 眼睛回行时会丢行。手机上这个值大于视口，自然不会起作用。 */
+  max-width: calc(var(--rd-measure) + 2 * var(--rd-pad-x));
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* 纸面。正文的一切可读性都建立在这块底色与前景色的对比上。 */
+.article {
+  padding: clamp(1.5rem, 4vw, 3rem) var(--rd-pad-x);
+  border: 1px solid var(--rd-border);
+  border-radius: var(--radius-surface);
+  background: var(--rd-bg);
+  color: var(--rd-text);
+  transition:
+    background-color var(--duration-standard) var(--ease-standard),
+    color var(--duration-standard) var(--ease-standard);
+}
+
+/* 纸：偏暖的米色，长时间阅读比纯白柔和。 */
+.article[data-theme="paper"] {
+  --rd-bg: oklch(97.4% 0.011 85);
+  --rd-text: oklch(28% 0.012 70);
+  --rd-muted: oklch(52% 0.012 70);
+  --rd-border: oklch(91% 0.012 85);
+  --rd-quote: oklch(94% 0.016 85);
+}
+
+.article[data-theme="plain"] {
+  --rd-bg: var(--surface);
+  --rd-text: var(--foreground);
+  --rd-muted: var(--text-muted);
+  --rd-border: var(--border);
+  --rd-quote: var(--surface-muted);
+}
+
+/* 夜：底色不用纯黑，避免与白字形成光晕（halation）。 */
+.article[data-theme="night"] {
+  --rd-bg: oklch(22% 0.006 265);
+  --rd-text: oklch(87% 0.008 265);
+  --rd-muted: oklch(66% 0.01 265);
+  --rd-border: oklch(30% 0.008 265);
+  --rd-quote: oklch(26% 0.008 265);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--rd-border);
+  text-align: center;
+}
+
+.headMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--rd-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-family: var(--rd-font);
+  font-size: 1.45em;
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.35;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--rd-muted);
+  font-size: var(--text-xs);
+}
+
+.crumb a:hover {
+  color: var(--rd-text);
+}
+
+/* --------------------------------------------------------------- 正文 */
+
+.prose {
+  margin-top: var(--space-8);
+  font-family: var(--rd-font);
+  font-size: var(--rd-fs);
+  line-height: var(--rd-lh);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  /* 正文禁止浏览器把选区翻译/高亮搞成彩色，段评交互依赖原生选区。 */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prose[data-indent="off"] .paraText {
+  text-indent: 0;
+}
+
+.paraText {
+  margin: 0;
+  text-indent: 2em;
+}
+
+.para + .para {
+  margin-top: 0.9em;
+}
+
+/* 段评角标：跟在段末标点后面的实心气泡，计数压在气泡中间。
+ * 数字不再单独挂在图标旁边 —— 那样一行里会出现两个视觉元素，
+ * 在满屏正文里比一个气泡更吵。
+ *
+ * 高度压到 17px，避免把行高顶开；宽度按位数拉伸（见 data-digits），
+ * 否则三位数会溢出气泡轮廓。 */
+.bubble {
+  position: relative;
+  display: inline-flex;
+  width: 18px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 0 0 2px;
+  border: 0;
+  background: none;
+  color: var(--rd-muted);
+  cursor: pointer;
+  vertical-align: -2px;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.bubble[data-digits="2"] {
+  width: 22px;
+}
+
+.bubble[data-digits="3"] {
+  width: 27px;
+}
+
+/* 图标铺满整个按钮：preserveAspectRatio=none 让它随宽度拉伸，
+ * 圆角与尾巴跟着变形一点，但计数始终落在气泡里。 */
+.bubbleGlyph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 计数用纸面底色描出来（实心气泡上的「镂空」数字），
+ * 三种主题下都自动跟随纸面，不需要第二套颜色。 */
+.bubbleCount {
+  position: relative;
+  color: var(--rd-bg);
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.bubble:hover {
+  color: var(--rd-text);
+}
+
+.bubble:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 气泡关掉时仍保留 DOM（右键菜单的入口在别处），用 CSS 隐藏最省事。 */
+.prose[data-bubbles="off"] .bubble {
+  display: none;
+}
+
+/* --------------------------------------------------------- 付费墙与翻页 */
+
+.paywall {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  /* 付费墙里是 Arc 按钮，它们跟着站点主题走而不是纸面主题：
+   * 夜间模式下若沿用纸面的深色背景，深色按钮会糊在一起。 */
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.paywallTitle {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.paywallHint {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.paywallActions {
+  margin-top: var(--space-1);
+}
+
+.pager {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-12);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pagerCard {
+  display: flex;
+  min-height: 76px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rd-border);
+  border-radius: var(--radius-panel);
+  /* 用纸面的次级底色而不是纸面本色：夜间模式下本色与底色相同，
+   * 卡片只剩一圈边框，看不出可点。 */
+  background: var(--rd-quote);
+  color: var(--rd-text);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.pagerCard:hover {
+  border-color: var(--rd-muted);
+  background: color-mix(in oklab, var(--rd-quote) 82%, var(--rd-text) 6%);
+}
+
+.pagerCard[data-align="end"] {
+  text-align: right;
+}
+
+.pagerCard[data-empty] {
+  visibility: hidden;
+}
+
+.pagerLabel {
+  color: var(--rd-muted);
+  font-size: var(--text-xs);
+}
+
+.pagerTitle {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- 目录栏 */
+
+.tocPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.tocSearch {
+  flex: none;
+}
+
+.tocList {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tocRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.tocRow:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.tocRow[data-current] {
+  background: var(--accent-subtle);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.tocNo {
+  width: 3ch;
+  flex: none;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+.tocName {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tocEmpty {
+  padding: var(--space-6) 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* 多卷作品的分隔标题：卷名比章节低一级，只做分区不做强调。 */
+.tocVolumeHead {
+  margin: 0;
+  padding: var(--space-4) var(--space-3) var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-body);
+}
+
+/* 「上次读到」卡：只在不看搜索/分卷时出现，避免和筛选结果抢位置。 */
+.lastRead {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.lastRead:hover {
+  border-color: var(--border-strong);
+}
+
+.lastReadLabel {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.lastReadTitle {
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tocMore {
+  flex: none;
+  padding-top: var(--space-1);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  .toolbar {
+    top: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbarInner {
+    height: 48px;
+  }
+
+  .article {
+    padding: var(--space-6) var(--space-5) var(--space-10);
+    border-radius: var(--radius-panel);
+  }
+
+  .prose {
+    margin-top: var(--space-6);
+  }
+
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagerCard[data-align="end"] {
+    text-align: left;
+  }
+}
+
+/* --------------------------------------------------------------- 设置 */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fieldHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.fieldValue {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.switchLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-sm);
+}
+
+.switchHint {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.settingsFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.syncNote {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.themeSwatches {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.themeSwatch {
+  display: flex;
+  height: 56px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1px;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.themeSwatch[data-picked] {
+  border-color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--foreground);
+}
+
+.themeSwatch[data-theme="paper"] {
+  background: oklch(97.4% 0.011 85);
+  color: oklch(28% 0.012 70);
+}
+
+.themeSwatch[data-theme="plain"] {
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.themeSwatch[data-theme="night"] {
+  background: oklch(22% 0.006 265);
+  color: oklch(87% 0.008 265);
+}
+
+/* ----------------------------------------------------------- 选中工具条 */
+
+.selectionBar {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+  transform: translate(-50%, -100%);
+}
+
+.selectionAction {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.selectionAction:hover {
+  background: var(--surface-muted);
+}
+
+/* ------------------------------------------------------------- 听书播放 */
+
+.tts {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 40;
+}
+
+.ttsPill {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.ttsPill:hover {
+  box-shadow: var(--shadow-floating);
+}
+
+.ttsCard {
+  display: flex;
+  width: 336px;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+}
+
+.ttsHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.ttsHeadText {
+  min-width: 0;
+  flex: 1;
+}
+
+.ttsKicker {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.ttsNow {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ttsControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.ttsPlay {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  cursor: pointer;
+}
+
+.ttsPlay:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ttsSkip {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.ttsSkip:hover {
+  color: var(--foreground);
+  border-color: var(--border-strong);
+}
+
+.ttsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.ttsTools {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 行内的倍速/音量入口：紧凑的描边按钮，展开后原位替换成选择器或滑块。 */
+.toolButton {
+  display: inline-flex;
+  height: 30px;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.toolButton:hover,
+.toolButton[aria-expanded="true"] {
+  border-color: var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.rateInline {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.volumeInline {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 展开完成后放开裁剪：拖动时滑块上方的数值气泡要比轨道高。 */
+.volumeInline[data-revealed] {
+  overflow: visible;
+}
+
+.ttsEmpty {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.ttsEmptyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+/* 「自动续听」是播放器里的次要开关：一行文字 + 32px 的开关，不抢主按钮。 */
+.autoNext {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+/* 音量行里的静音按钮：与播放器其他图标按钮同一套中性色。 */
+.volumeButton {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.volumeButton:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+@media (max-width: 640px) {
+  /* 手机上胶囊靠右下，不占满整行：左侧留白让正文的最后一行仍可读。 */
+  .tts {
+    right: var(--space-3);
+    bottom: var(--space-3);
+    left: auto;
+  }
+
+  .ttsCard {
+    /* 展开的卡片拿到整行宽度（左右各留 12px）。 */
+    position: fixed;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    left: var(--space-3);
+    width: auto;
+  }
+
+  .ttsPill {
+    box-shadow: var(--shadow-floating);
+  }
+}
+
+/* ------------------------------------------------------------- 段评抽屉 */
+
+.commentBody {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+}
+
+.quote {
+  flex: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commentItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.commentItem[data-reply] {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-subtle);
+}
+
+.commentHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.commentAuthor {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.commentText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.commentActions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.commentAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: var(--text-xs);
+}
+
+.commentAction:hover {
+  color: var(--foreground);
+}
+
+.commentAction[aria-pressed="true"] {
+  color: var(--danger);
+}
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  background: var(--surface-raised);
+}
+
+.composerFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.replying {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.cancelReply {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* 底部抽屉默认 32rem，设置项与章节目录都比这个高，加上滚动条后只剩半屏。
+ * 手机上放到 78dvh，一屏能看完大部分设置。 */
+.sheetTall[data-side="bottom"] {
+  max-height: min(78dvh, 720px);
+}
+
+/* 目录抽屉：手机上接近整屏。目录是「找一章就走」，看一半的列表没有价值；
+ * 留 6dvh 是为了露出背后的页面，让抽屉的边缘与拖拽把手仍然可读。 */
+.sheetFull[data-side="bottom"] {
+  max-height: 94dvh;
+}
+
+/* 抽屉内容区：高度交给 Drawer 自己的滚动容器（.body 是 overflow:auto），
+ * 这里只负责纵向排布 —— 写 height:100% 反而会因为父级高度是 auto 而塌掉。 */
+.drawerFill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+/* --------------------------------------------------- 手机底部操作条 */
+
+.dock {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  /* 手机上栏宽由屏幕决定，滑块没有意义。 */
+  .onlyWide {
+    display: none;
+  }
+
+  /* 目录入口在手机上只留 34px 的图标：文字已出现在底部操作条里。 */
+  .tocLabel {
+    display: none;
+  }
+
+  .tocButton {
+    width: 34px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  /* 固定条不占文档流，用根节点的内边距把它让出来，页脚才不会被压住。 */
+  .reader {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* 听书胶囊浮在操作条之上，最后一段再留出它的高度，否则会被压住。 */
+  .article {
+    padding-bottom: 7.5rem;
+  }
+
+  .tts {
+    bottom: calc(56px + env(safe-area-inset-bottom) + var(--space-3));
+  }
+
+  .ttsCard {
+    bottom: calc(56px + env(safe-area-inset-bottom) + var(--space-3));
+  }
+
+  .dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  .dockItem {
+    display: flex;
+    height: 56px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .dockItem[data-disabled] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .dockItem:active {
+    background: var(--surface-muted);
+  }
+}

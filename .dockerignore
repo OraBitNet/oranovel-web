@@ -1,0 +1,27 @@
+# 构建镜像时不需要的东西。node_modules 由镜像内的 npm ci 生成，
+# .next 与构建产物同理；.env* 一律不进上下文，运行时用 env_file 注入。
+node_modules
+.next
+out
+build
+coverage
+
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+
+# 本地环境文件（真实的 API 地址与密钥不该进构建上下文）
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统杂物
+.vscode
+.idea
+.DS_Store
+*.log
+npm-debug.log*
+tsconfig.tsbuildinfo
+next-env.d.ts

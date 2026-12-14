@@ -1,0 +1,144 @@
+/* 站点内容页后台：列表与编辑抽屉。颜色一律取语义令牌。 */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.filters > * {
+  min-width: 160px;
+}
+
+.titleCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.titleText {
+  font-weight: 500;
+}
+
+/* 地址与哈希用等宽字：它们是给人核对用的，不是给人读的。 */
+.hash {
+  color: var(--text-muted);
+  font-family: var(--font-geist);
+  font-size: var(--text-xs);
+}
+
+.statusCell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ------------------------------------------------------------- 抽屉 */
+
+.drawer {
+  /* 公告正文很长，抽屉要比默认宽一档，否则每行只有十来个字。 */
+  max-width: 720px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.preview {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------------- 发布历史 */
+
+.revisions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.revisionRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.revisionMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.revisionNo {
+  font-family: var(--font-geist);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.revisionTitle {
+  font-weight: 500;
+}
+
+.revisionActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+
+  .filters > * {
+    min-width: 0;
+    width: 100%;
+  }
+}

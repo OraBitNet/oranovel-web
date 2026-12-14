@@ -1,0 +1,459 @@
+/* Studio：作品卡、数据看板、章节表格、筛选条。 */
+
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height-md);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.primaryLink:hover {
+  background: var(--accent-strong);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ghostLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.ghostLink:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+/* 页头右侧的次要入口与主操作并排。 */
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 「接着写」：创作台的第一个动作。横跨整行的一张卡，比让作者到作品卡里
+ * 找「上次写到第几章」更直接。 */
+.continueCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--surface-muted);
+}
+
+.continueMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.continueLabel {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
+.continueTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+}
+
+.continueChapter {
+  margin-left: var(--space-2);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.continueMeta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.continueActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cardSub {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.cardDraft {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  color: var(--warning);
+  font-size: var(--text-xs);
+}
+
+/* 卡片底部动作：压到卡片底部，同一行卡片的按钮因此对齐。 */
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cardWrite {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--accent-subtle);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.cardWrite:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.cardManage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.cardManage:hover {
+  color: var(--foreground);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* 作品卡：封面（40×53，3:4）+ 标题区。 */
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.cardCover {
+  width: 40px;
+  height: 53px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: calc(var(--radius-panel) - var(--space-2));
+  background: var(--surface-muted);
+}
+
+.cardCoverFallback {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 53px;
+  flex-shrink: 0;
+  border-radius: calc(var(--radius-panel) - var(--space-2));
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+}
+
+.cardMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.stats {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.stats dt {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stat strip on a book page. */
+.metrics {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--surface-muted);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.metricLabel {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.metricValue {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-display);
+}
+
+/* Tabs row implemented as links: sub-pages of one book. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.tab:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.tab[data-active] {
+  background: var(--accent-subtle);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* 章节筛选条：搜索框与状态片并排，窄屏折行。 */
+.listBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.searchForm {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 220px;
+  max-width: 100%;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3) 0 var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: var(--text-sm);
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.searchInput:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.searchButton {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.searchButton:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.chip:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.chip[data-active] {
+  background: var(--accent-subtle);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.listCount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.clearFilter {
+  color: var(--accent);
+}
+
+.chapterWhen {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chapter list: compact rows with inline actions. */
+.chapterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.chapterNo {
+  width: 4ch;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.chapterTitle {
+  flex: 1;
+  min-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-base);
+}
+
+.chapterMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.chapterActions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* 窄屏：状态徽标统一换到第二行。否则短标题的行内联、长标题的行换行，
+ * 列表里两种行高交替出现，读起来像错位。 */
+@media (max-width: 640px) {
+  .chapterRow {
+    gap: var(--space-2);
+  }
+
+  .chapterTitle {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .chapterMeta {
+    flex-basis: 100%;
+  }
+}

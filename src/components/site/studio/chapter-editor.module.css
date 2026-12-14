@@ -1,0 +1,641 @@
+/* 码字台（章节编辑器）。
+ *
+ * 一个目标：让作者少分心地写下去，并且始终确定「字存住了」。所以这一页不是
+ * 表单而是工作台 —— 顶部一条吸顶工具条，中间一张稿纸，右侧一列元数据。
+ *
+ * 稿纸刻意没有输入框的边框、没有 label、没有焦点环：标题与正文读起来像纸，
+ * 而不像控件。所有颜色、圆角、字号都取自 Arc 令牌，两套主题不用第二份样式。
+ *
+ * 尺寸约定：
+ *   --bar-top  工具条吸附位置 = 站点顶栏高度；
+ *   --bar-h    工具条高度，元数据栏的吸附位置由两者相加得到。
+ */
+
+.workbench {
+  --bar-top: 60px;
+  --bar-h: 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------- 工具条 */
+
+/* 横向负边距让工具条吃掉 main 的内边距，滚动时是齐边的一整条，而不是浮在
+ * 内容里的一块；底色必须不透明，否则目录滑过时会有叠影。 */
+.bar {
+  position: sticky;
+  top: var(--bar-top);
+  z-index: 12;
+  margin: 0 calc(var(--space-6) * -1);
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.barInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--bar-h);
+}
+
+.barLeft {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.back:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.bookName {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapterName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.barRight {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 状态徽标在窄屏让位：那一行要放「未保存」、设置、保存、发布，徽标是最
+ * 容易从别处（右侧状态栏）补回来的信息。 */
+.barStatus {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .barStatus {
+    display: none;
+  }
+}
+
+.words {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 保存状态：同一个位置、同一行字，只换图标与颜色 —— 作者不需要在页面上
+ * 找「我到底存没存」。错误文案可能很长（服务端原话），限宽截断，别把
+ * 工具条顶变形。 */
+.saveHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.saveText {
+  overflow: hidden;
+  max-width: 12rem;
+  text-overflow: ellipsis;
+}
+
+.saveHint[data-kind="dirty"] {
+  color: var(--warning);
+}
+
+.saveHint[data-kind="error"] {
+  color: var(--danger);
+}
+
+.saveHint[data-kind="saved"] {
+  color: var(--success);
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.iconButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+}
+
+.iconButton:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+/* ---------------------------------------------------------------- 稿纸 */
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-6) 0 var(--space-12);
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 780px;
+  min-height: 72vh;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-12) var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-resting);
+}
+
+.titleInput {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.35;
+}
+
+.titleInput::placeholder {
+  color: var(--text-muted);
+}
+
+.titleInput:focus {
+  outline: none;
+}
+
+/* 「上次写到」提示条（只在新建页出现）。
+ *
+ * 它要说的是一件平常事：那一章一直都在，你没有丢稿。所以做成便签而不是警告
+ * —— 浅底、细边、低对比的文字，唯一有颜色的是「继续写」。
+ * 稿纸上原本的第一行是标题，这条压在上面时会顶开一点，因此它的下边距比
+ * 上边距大一号，标题仍然贴着正文的节奏。 */
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+
+.resumeMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.resumeLabel {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.resumeTitle {
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.resumeMeta {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.resumeActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  /* 窄屏换行后动作仍靠右：否则「继续写」会贴在文字下面，像是正文的一部分。 */
+  margin-left: auto;
+}
+
+.resumeGo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-subtle);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.resumeGo:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* 关掉之后本条不再出现（只作用于当前这次打开）。做成 28px 的圆点而不是
+ * 一行小字：它是个「知道了」，不该和「继续写」抢注意力。 */
+.resumeClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.resumeClose:hover {
+  background: var(--surface-raised);
+  color: var(--foreground);
+}
+
+/* 高度由脚本按 scrollHeight 撑开（见组件里的 useLayoutEffect）：滚动条属于
+ * 页面，作者看到的一直是一整页连贯的稿纸。
+ *
+ * 这里绝不能写 flex:1 —— flex-basis 会盖掉内联 height，正文于是被压回
+ * 容器高度，多出来的段落直接看不见。 */
+.bodyInput {
+  display: block;
+  width: 100%;
+  min-height: 46vh;
+  margin-top: var(--space-5);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  caret-color: var(--accent);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: 1.9;
+  resize: none;
+}
+
+.bodyInput::placeholder {
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.bodyInput:focus {
+  outline: none;
+}
+
+.footerHint {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------- 元数据栏 */
+
+/* 窄屏不显示这一列：内容改从工具条的设置按钮进底部抽屉。 */
+.aside {
+  display: none;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.metaCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.metaTitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.metaNote {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+}
+
+.metaWarn {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+}
+
+/* 预览、排期、删除：桌面在侧栏底部，窄屏在抽屉底部，同一份 DOM。 */
+.sheetActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.sheetActions > button {
+  width: 100%;
+}
+
+.sheetLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.sheetLink:hover {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+/* 抽屉内容按块排布；高度交给 Drawer 自己的滚动容器，不要写 height:100%。 */
+.sheet[data-side="bottom"] {
+  max-height: min(84dvh, 760px);
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ------------------------------------------------------------- 对话框 */
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dialogLead {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.dialogNote {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+/* 服务端拒绝了这次操作（删除已发布章节、排期到过去）：把原话留在对话框里。 */
+.dialogError {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* 预检命中：不是失败，是「先别发」。用警示色块把它和普通说明区分开。 */
+.dialogWarn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--warning) 12%, transparent);
+}
+
+.dialogWarnTitle {
+  margin: 0;
+  color: var(--warning);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.dialogWarnBody {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.scheduleField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.dateInput {
+  height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: var(--text-sm);
+}
+
+.dateInput:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* -------------------------------------------------------------- 响应式 */
+
+@media (min-width: 1080px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 296px;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .aside {
+    display: block;
+    position: sticky;
+    top: calc(var(--bar-top) + var(--bar-h) + var(--space-4));
+  }
+
+  .paper {
+    margin: 0;
+  }
+}
+
+@media (max-width: 1079px) {
+  .paper {
+    max-width: 760px;
+  }
+}
+
+/* 工具条在平板上开始变挤：保存文案让位给图标，抽屉键出现。 */
+@media (max-width: 1023px) {
+  .barInner {
+    height: 52px;
+  }
+
+  .workbench {
+    --bar-h: 52px;
+  }
+
+  .paper {
+    padding: var(--space-8) var(--space-8) var(--space-5);
+  }
+}
+
+/* 窄屏工具条放不下整句，只留图标 —— 但「未保存」「保存失败」必须说话，
+ * 否则作者得靠猜一个时钟图标是什么意思。 */
+@media (max-width: 720px) {
+  .barInner {
+    gap: var(--space-2);
+  }
+
+  .barLeft {
+    gap: var(--space-2);
+  }
+
+  .chapterName {
+    font-size: var(--text-xs);
+  }
+
+  .saveText {
+    display: none;
+  }
+
+  .saveHint[data-kind="dirty"] .saveText,
+  .saveHint[data-kind="error"] .saveText {
+    display: inline;
+  }
+
+  .paper {
+    padding: var(--space-6) var(--space-5) var(--space-4);
+    border-radius: var(--radius-control);
+  }
+
+  .titleInput {
+    font-size: var(--text-xl);
+  }
+
+  .bodyInput {
+    font-size: var(--text-base);
+    line-height: 1.85;
+  }
+}
+
+@media (max-width: 560px) {
+  .words {
+    display: none;
+  }
+}
+
+/* 可见性开关放在文件末尾：同权重下后出现的规则才生效，否则会被上面的
+ * 布局声明盖回去。 */
+.onlyWide {
+  display: inline-flex;
+  align-items: center;
+}
+
+.onlyNarrow {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .onlyWide {
+    display: none;
+  }
+
+  .onlyNarrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

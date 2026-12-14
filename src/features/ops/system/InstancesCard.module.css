@@ -1,0 +1,37 @@
+/* The instance table must never scroll sideways. Ring columns get an explicit
+   width in the column list; this only clips the scroller and lets the node id
+   wrap instead of widening the first column. */
+.instanceCard :global(.data-card-scroll) {
+  overflow-x: clip;
+}
+
+.instanceCard :global(table) {
+  min-width: 0;
+}
+
+/* Gauge sizes the ring from --text-3xl and draws it into a 100/90 box, while
+   its readout is a 1:1 square pinned to the box's top edge. The two heights
+   disagree, so the numeral sits ~2px below the ring's centre. A square frame
+   puts the ring's centre back under the numeral, and the smaller size keeps
+   the numeral inside the ring's inner diameter instead of touching the stroke. */
+.ringCell {
+  --text-3xl: 0.75rem;
+  display: flex;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.ringCell figure {
+  gap: 0;
+  width: 44px;
+}
+
+.ringCell figure > div {
+  aspect-ratio: 1;
+}
+
+/* The column header already names the metric, so the figcaption is redundant.
+   The extra `figure` keeps this above gauge.module.css's own `.figure figcaption`. */
+.ringCell figure figcaption {
+  display: none;
+}

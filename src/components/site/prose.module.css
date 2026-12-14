@@ -1,0 +1,161 @@
+/*
+ * 协议与公告正文的排版。
+ *
+ * 中文长文与西文的技术文档排版不同：行高要更松（1.8），段间距靠 margin
+ * 而不是空行，标点与数字混排时不要给整段加 letter-spacing。
+ * 颜色全部取语义令牌，因此亮/暗主题自动成立，不需要第二套规则。
+ */
+
+.prose {
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* 标题用展示字体，与站内其它标题保持一致；字重只用 500，不用 600/700。 */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--foreground);
+}
+
+.prose h1 {
+  font-size: var(--text-3xl);
+}
+.prose h2 {
+  font-size: var(--text-xl);
+}
+.prose h3 {
+  font-size: var(--text-lg);
+}
+.prose h4 {
+  font-size: var(--text-base);
+}
+
+/* 相邻块之间统一节奏：段与段、段与列表、列表与标题都按同一档间距。
+   标题上方留得更多，让章节的视觉分界成立。 */
+.prose > * + * {
+  margin-top: 1em;
+}
+.prose > h2,
+.prose > h3,
+.prose > h4 {
+  margin-top: 2em;
+}
+.prose > h1 + *,
+.prose > h2 + *,
+.prose > h3 + * {
+  margin-top: 0.6em;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose strong {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.prose a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.prose blockquote {
+  margin: 0;
+  padding: 0.2em 0 0.2em 1em;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.prose hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.prose code {
+  font-family: var(--font-geist);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+  background: var(--surface-muted);
+}
+
+.prose pre {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  overflow-x: auto;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+}
+
+/*
+ * 表格：协议里的费用档位表在 375px 下必然溢出，因此让表格自身横向滚动。
+ * display:block 会让 table 失去一部分原生布局行为，但保留了 th/td 语义，
+ * 而「整页出现横向滚动条」的代价远高于此。
+ */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prose th,
+.prose td {
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 500;
+  background: var(--surface-muted);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose a {
+    transition: none;
+  }
+}

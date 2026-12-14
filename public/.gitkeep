@@ -1,0 +1,7 @@
+# 这个文件让 Git 记录 public/ 目录本身。
+#
+# Git 不跟踪空目录：没有它，干净检出的仓库里不存在 public/，
+# 而 Dockerfile 的 `COPY --from=build /app/public ./public` 会因为找不到
+# 源目录而失败（`failed to calculate checksum ... "/app/public": not found`）。
+#
+# 站点的 favicon 走 Next 的约定文件 src/app/favicon.ico，不在这里。

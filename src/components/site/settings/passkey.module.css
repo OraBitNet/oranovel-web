@@ -1,0 +1,59 @@
+/* 通行密钥：设置行、设备列表与绑定弹窗。 */
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* 列表与提示缩进到与设置行文字同一列：设置行自带左右内边距，列表没有。 */
+.list {
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+.deviceList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.device {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+}
+
+.deviceIcon {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.deviceMain {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.deviceName {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
