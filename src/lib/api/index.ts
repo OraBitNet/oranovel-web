@@ -5,6 +5,8 @@ import type {
   CacheCleanupResponse,
   CachePreviewResponse,
   CampaignRow,
+  ChargeCardBatchResult,
+  ChargeCardRow,
   ComponentHealth,
   ContractApplicationDetail,
   ContractApplicationRow,
@@ -17,6 +19,8 @@ import type {
   ContentPageRevisionFull,
   ContentPageRevisionSummary,
   ContentPageRow,
+  CouponRow,
+  CouponUsageRow,
   DashboardRangeQuery,
   DashboardStats,
   DatabaseStats,
@@ -237,6 +241,24 @@ export const novelApi = {
 export const paymentApi = {
   listOrders: (params: Record<string, unknown>) =>
     request<PageData<OrderRow>>("/admin/orders", { params }),
+  listCoupons: (params: Record<string, unknown>) =>
+    request<PageData<CouponRow>>("/admin/coupons", { params }),
+  createCoupon: (body: Record<string, unknown>) =>
+    request<CouponRow>("/admin/coupons", { method: "POST", body }),
+  updateCoupon: (id: number, body: Record<string, unknown>) =>
+    request<CouponRow>(`/admin/coupons/${id}`, { method: "PATCH", body }),
+  deleteCoupon: (id: number) =>
+    request<null>(`/admin/coupons/${id}`, { method: "DELETE" }),
+  setCouponStatus: (id: number, status: "active" | "disabled") =>
+    request<CouponRow>(`/admin/coupons/${id}/status`, { method: "POST", body: { status } }),
+  listCouponUsages: (id: number, params: Record<string, unknown>) =>
+    request<PageData<CouponUsageRow>>(`/admin/coupons/${id}/usages`, { params }),
+  listChargeCards: (params: Record<string, unknown>) =>
+    request<PageData<ChargeCardRow>>("/admin/charge-cards", { params }),
+  createChargeCardBatch: (body: Record<string, unknown>) =>
+    request<ChargeCardBatchResult>("/admin/charge-cards/batches", { method: "POST", body }),
+  disableChargeCard: (id: number) =>
+    request<ChargeCardRow>(`/admin/charge-cards/${id}/disable`, { method: "POST" }),
   getOrder: (number: string) =>
     request<{ order: OrderRow }>(`/admin/orders/${encodeURIComponent(number)}`),
   refundOrder: (number: string, reason: string) =>

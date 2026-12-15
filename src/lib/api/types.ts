@@ -297,8 +297,78 @@ export interface OrderRow {
   amount_minor?: number;
   amount?: string;
   amount_text?: string;
+  /** 用券订单的原价（minor）。无券时等于实付。 */
+  original_amount_minor?: number;
+  /** 用券订单的优惠金额（minor）。无券为 0。 */
+  discount_minor?: number;
+  /** 使用的券码；无券时为空。 */
+  coupon_code?: string;
   created_at?: string;
   [key: string]: unknown;
+}
+
+/** 后台优惠券行。`value` 在 fixed 类型下是 minor 金额，在 percent 类型下是 1–100 的百分比。 */
+export interface CouponRow {
+  id: number;
+  code: string;
+  title: string;
+  description?: string;
+  type: "fixed" | "percent" | string;
+  value: number;
+  min_amount_minor: number;
+  max_discount_minor: number;
+  usage_limit: number;
+  used_count: number;
+  per_user_limit: number;
+  /** 适用范围，形如 `{ product_types: ["recharge","vip"] }`。 */
+  product_scope?: { product_types?: string[] } | Record<string, unknown>;
+  status: string;
+  expires_at?: string | null;
+  created_by?: number;
+  created_at?: string;
+  updated_at?: string;
+  [key: string]: unknown;
+}
+
+/** 优惠券核销记录行。status：reserved / used / released。 */
+export interface CouponUsageRow {
+  id: number;
+  coupon_id: number;
+  coupon_code: string;
+  user_id: number;
+  order_number: string;
+  original_amount_minor: number;
+  discount_minor: number;
+  status: string;
+  released_at?: string | null;
+  created_at?: string;
+  [key: string]: unknown;
+}
+
+/** 兑换码（充值卡/卡密）行。后台列表不返回卡密哈希。 */
+export interface ChargeCardRow {
+  id: number;
+  card_no: string;
+  batch_id: string;
+  type: string;
+  amount_minor: number;
+  points: number;
+  vip_level: number;
+  vip_days: number;
+  status: string;
+  used_by?: number | null;
+  used_at?: string | null;
+  expires_at?: string | null;
+  note?: string;
+  created_by?: number;
+  created_at?: string;
+  [key: string]: unknown;
+}
+
+/** 批量生成兑换码的返回：仅本次响应包含明文卡密。 */
+export interface ChargeCardBatchResult {
+  batch_id: string;
+  cards: { card_no: string; password: string }[];
 }
 
 export interface LedgerAccount {

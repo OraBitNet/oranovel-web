@@ -341,6 +341,14 @@ export const NAV_GROUPS: NavGroup[] = [
         schema: { domain: "payment", section: "recharge", title: "余额充值", desc: "充值档位与赠送规则。" },
       },
       { key: "payment-vip", label: "VIP 会员", route: "/payment/vip", icon: Coins, permission: "membership.manage" },
+      { key: "payment-coupons", label: "优惠券", route: "/payment/coupons", icon: Ticket, permission: "coupons.manage" },
+      {
+        key: "payment-charge-cards",
+        label: "兑换码",
+        route: "/payment/charge-cards",
+        icon: KeyRound,
+        permission: "charge_cards.manage",
+      },
       {
         key: "payment-gateway",
         label: "收款接口",

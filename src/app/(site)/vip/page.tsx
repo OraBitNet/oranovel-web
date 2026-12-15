@@ -88,7 +88,11 @@ export default async function VipPage() {
                   dangerouslySetInnerHTML={{ __html: plan.equity_html }}
                 />
               ) : null}
-              <VipPurchasePanel planId={plan.id} planName={plan.name} />
+              <VipPurchasePanel
+                planId={plan.id}
+                planName={plan.name}
+                priceMinor={plan.price_minor}
+              />
             </article>
           ))}
         </div>
