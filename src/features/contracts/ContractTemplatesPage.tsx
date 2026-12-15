@@ -11,10 +11,11 @@ import { Alert } from "@/components/arc/alert/alert";
 import { Badge } from "@/components/arc/badge/badge";
 import type { BadgeTone } from "@/components/arc/badge/badge";
 import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
+import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
 import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
 import { Input } from "@/components/arc/input/input";
 import { Select } from "@/components/arc/select/select";
+import { SplitButton } from "@/components/arc/split-button/split-button";
 import { Textarea } from "@/components/arc/textarea/textarea";
 import { contractsApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
@@ -50,6 +51,8 @@ const KIND_OPTIONS = [
 ];
 
 type DrawerTarget = { mode: "create" } | { mode: "edit"; id: number };
+
+type ConfirmTarget = { action: "publish" | "archive"; row: ContractTemplateRow };
 
 function timeOf(value: unknown): string {
   if (value === null || value === undefined || value === "") return "—";
@@ -107,6 +110,7 @@ export default function ContractTemplatesPage() {
   const [keyword, setKeyword] = useState("");
   const [page, setPage] = useState(1);
   const [target, setTarget] = useState<DrawerTarget | null>(null);
+  const [confirming, setConfirming] = useState<ConfirmTarget | null>(null);
 
   const list = useQuery({
     queryKey: ["contract-templates", { kind, status, keyword, page }],
@@ -124,16 +128,29 @@ export default function ContractTemplatesPage() {
 
   const publish = useMutation({
     mutationFn: (id: number) => contractsApi.publishTemplate(id),
-    onSuccess: invalidate,
+    onSuccess: async () => {
+      setConfirming(null);
+      await invalidate();
+    },
   });
 
   const archive = useMutation({
     mutationFn: (id: number) => contractsApi.archiveTemplate(id),
-    onSuccess: invalidate,
+    onSuccess: async () => {
+      setConfirming(null);
+      await invalidate();
+    },
   });
 
+  const openConfirm = (action: ConfirmTarget["action"], row: ContractTemplateRow) => {
+    publish.reset();
+    archive.reset();
+    setConfirming({ action, row });
+  };
+
   const rows = list.data?.data?.items ?? [];
-  const actionError = publish.error ?? archive.error;
+  const confirmPending = confirming?.action === "archive" ? archive.isPending : publish.isPending;
+  const confirmError = confirming?.action === "archive" ? archive.error : publish.error;
 
   const columns: DataColumn<ContractTemplateRow>[] = [
     {
@@ -187,44 +204,27 @@ export default function ContractTemplatesPage() {
       key: "actions",
       label: "操作",
       sortable: false,
-      width: 250,
-      render: (_value, row) => (
-        <span className="row" style={{ gap: "var(--space-2)" }}>
+      width: 220,
+      render: (_value, row) =>
+        row.status === "archived" ? (
           <Button
             variant="secondary"
             size="sm"
             onClick={() => setTarget({ mode: "edit", id: row.id })}
           >
-            {row.status === "archived" ? "查看" : "编辑"}
+            查看
           </Button>
-          {row.status !== "archived" ? (
-            <ConfirmMorph
-              label="发布"
-              tone="neutral"
-              prompt="发布新版本？发布后新申请将引用这一版条款。"
-              confirmLabel="确认发布"
-              cancelLabel="取消"
-              pendingLabel="正在发布"
-              doneLabel="已发布"
-              errorLabel="发布失败"
-              onConfirm={() => publish.mutateAsync(row.id).then(() => undefined)}
-            />
-          ) : null}
-          {row.status === "published" ? (
-            <ConfirmMorph
-              label="归档"
-              tone="danger"
-              prompt="归档后不能再编辑，也不能用于新签约。已签合同不受影响。"
-              confirmLabel="确认归档"
-              cancelLabel="取消"
-              pendingLabel="正在归档"
-              doneLabel="已归档"
-              errorLabel="归档失败"
-              onConfirm={() => archive.mutateAsync(row.id).then(() => undefined)}
-            />
-          ) : null}
-        </span>
-      ),
+        ) : (
+          <SplitButton
+            label="编辑"
+            variant="secondary"
+            onClick={() => setTarget({ mode: "edit", id: row.id })}
+            actions={[
+              { label: "发布", onSelect: () => openConfirm("publish", row) },
+              { label: "归档", onSelect: () => openConfirm("archive", row), destructive: true },
+            ]}
+          />
+        ),
     },
   ];
 
@@ -276,12 +276,6 @@ export default function ContractTemplatesPage() {
         />
       </div>
 
-      {actionError ? (
-        <Alert tone="danger" title="操作未完成">
-          {apiErrorMessage(actionError)}
-        </Alert>
-      ) : null}
-
       <DataTable
         rows={rows}
         columns={columns}
@@ -305,6 +299,59 @@ export default function ContractTemplatesPage() {
           ) : undefined
         }
       />
+
+      <Dialog
+        open={confirming !== null}
+        onOpenChange={(open) => {
+          if (!open) setConfirming(null);
+        }}
+      >
+        <DialogContent
+          title={confirming?.action === "archive" ? "归档合同模板" : "发布合同模板"}
+          description={
+            confirming
+              ? `模板「${confirming.row.title || confirming.row.template_key}」`
+              : undefined
+          }
+        >
+          {confirming ? (
+            <div className="stack">
+              {confirming.action === "archive" ? (
+                <Alert tone="warning" title="归档后不能再用于新签约">
+                  已归档模板不可编辑；已签署的合同不受影响，如需继续使用请新建模板。
+                </Alert>
+              ) : (
+                <p style={{ color: "var(--text-muted)", margin: 0 }}>
+                  将按当前草稿生成新的发布快照，之后提交的签约申请会引用这一版条款。
+                </p>
+              )}
+              {confirmError ? (
+                <Alert tone="danger" title={confirming.action === "archive" ? "归档失败" : "发布失败"}>
+                  {apiErrorMessage(confirmError)}
+                </Alert>
+              ) : null}
+              <div className="row" style={{ justifyContent: "flex-end" }}>
+                <Button variant="ghost" disabled={confirmPending} onClick={() => setConfirming(null)}>
+                  取消
+                </Button>
+                <Button
+                  variant={confirming.action === "archive" ? "danger" : "primary"}
+                  loading={confirmPending}
+                  onClick={() => {
+                    if (confirming.action === "archive") {
+                      archive.mutate(confirming.row.id);
+                    } else {
+                      publish.mutate(confirming.row.id);
+                    }
+                  }}
+                >
+                  {confirming.action === "archive" ? "确认归档" : "确认发布"}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
 
       <TemplateDrawer target={target} onClose={() => setTarget(null)} />
     </>
@@ -516,7 +563,7 @@ function TemplateForm({
 
       {template && template.status !== "archived" ? (
         <p style={{ color: "var(--text-muted)", margin: 0 }}>
-          保存后回到列表点击「发布」生成新快照。
+          保存后回到列表，在「编辑」下拉菜单里点「发布」生成新快照。
         </p>
       ) : null}
     </div>
