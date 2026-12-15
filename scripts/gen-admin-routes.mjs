@@ -50,6 +50,8 @@ const PAGE_COMPONENTS = {
   "payment-vip": "features/payment/VipPage",
   "payment-withdrawals": "features/payment/WithdrawalListPage",
   "payment-orders": "features/payment/OrderListPage",
+  "payment-coupons": "features/payment/CouponPage",
+  "payment-charge-cards": "features/payment/ChargeCardPage",
   "payment-ledger": "features/payment/LedgerPage",
   "payment-commissions": "features/payment/CommissionListPage",
   "ops-logs": "features/ops/OpsLogsPage",

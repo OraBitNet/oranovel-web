@@ -689,14 +689,65 @@ export const siteAccountApi = {
       custom_min: string;
       custom_max: string;
       methods: string[];
+      /** 后台「启用卡密充值」开关：true 时充值页展示卡密兑换区块。 */
+      card_pass_enabled: boolean;
     }>("/user/me/recharge/options"),
 
-  createRecharge: (input: { tier_index?: number; amount?: string; payment_method: string }) =>
-    siteMutation<{ order: Record<string, unknown>; paid: boolean; payment_url?: string }>(
-      "/user/me/recharge",
-      { method: "POST", body: input },
-    ),
+  createRecharge: (input: {
+    tier_index?: number;
+    amount?: string;
+    payment_method: string;
+    /** 可选券码：现金支付时由服务端校验并落优惠金额。 */
+    coupon_code?: string;
+  }) =>
+    siteMutation<{
+      order: Record<string, unknown>;
+      paid: boolean;
+      mode?: string;
+      payment_url?: string;
+      code_url?: string;
+    }>("/user/me/recharge", { method: "POST", body: input }),
+
+  /**
+   * 优惠券优惠预览（只读，不占用次数）。
+   *
+   * 提交券码、商品类型与订单金额，服务端只做校验与试算，返回券标题、
+   * 优惠金额与应付金额；不预留、不核销。
+   */
+  previewCoupon: (input: {
+    code: string;
+    product_type: "recharge" | "vip";
+    amount_minor: number;
+  }) =>
+    siteRequest<CouponPreview>("/user/me/coupons/preview", {
+      method: "POST",
+      body: input,
+    }),
+
+  /** 兑换卡密：写操作，成功后服务端返回「兑换成功 / 该卡密已兑换」。 */
+  redeemCard: (input: { card_no: string; password: string }) =>
+    siteMutation<RedeemResult>("/user/me/redeem", { method: "POST", body: input }),
 };
+
+/** `POST /user/me/coupons/preview` 的返回结构。 */
+export interface CouponPreview {
+  coupon: { code: string; title: string };
+  discount_minor: number;
+  discount: string;
+  amount_minor: number;
+  amount: string;
+}
+
+/** `POST /user/me/redeem` 的返回结构，按卡类型不同字段各有侧重。 */
+export interface RedeemResult {
+  type: string;
+  amount_minor: number;
+  amount: string;
+  points: number;
+  vip_level: number;
+  vip_days: number;
+  replayed: boolean;
+}
 
 /* ---------------------------------------------------------------- novels */
 
