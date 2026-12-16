@@ -4,6 +4,9 @@ import type {
   AdminRoleRow,
   CacheCleanupResponse,
   CachePreviewResponse,
+  CampaignConfigPayload,
+  CampaignMechanic,
+  CampaignPreviewResult,
   CampaignRow,
   ChargeCardBatchResult,
   ChargeCardRow,
@@ -424,14 +427,25 @@ export const campaignApi = {
   list: (params: Record<string, unknown>) =>
     request<PageData<CampaignRow>>("/admin/campaigns", { params }),
   get: (id: number) => request<{ campaign: CampaignRow }>(`/admin/campaigns/${id}`),
+  // 后端创建/编辑/保存配置/发布都直接在 data 里返回活动行（不是 {campaign}）。
   create: (body: Record<string, unknown>) =>
-    request<{ campaign: CampaignRow }>("/admin/campaigns", { method: "POST", body }),
+    request<CampaignRow>("/admin/campaigns", { method: "POST", body }),
   update: (id: number, body: Record<string, unknown>) =>
-    request<{ campaign: CampaignRow }>(`/admin/campaigns/${id}`, { method: "PATCH", body }),
+    request<CampaignRow>(`/admin/campaigns/${id}`, { method: "PATCH", body }),
   setStatus: (id: number, body: Record<string, unknown>) =>
     request<null>(`/admin/campaigns/${id}/status`, { method: "POST", body }),
   resetBudget: (id: number) =>
     request<null>(`/admin/campaigns/${id}/budget/reset`, { method: "POST" }),
+  /** 已注册的活动机制元数据（含配置 Schema），驱动类型选择与规则表单。 */
+  mechanics: () => request<{ items: CampaignMechanic[] }>("/admin/campaigns/mechanics"),
+  /** 保存规则与 UI 配置（仅 draft / paused 可保存）。 */
+  saveConfig: (id: number, body: CampaignConfigPayload) =>
+    request<CampaignRow>(`/admin/campaigns/${id}/config`, { method: "PUT", body }),
+  /** 发布前预览：返回归一化规则与预算估算，不写库。 */
+  preview: (id: number, body: CampaignConfigPayload) =>
+    request<CampaignPreviewResult>(`/admin/campaigns/${id}/preview`, { method: "POST", body }),
+  /** 发布活动（active + version+1 + published_at）。 */
+  publish: (id: number) => request<CampaignRow>(`/admin/campaigns/${id}/publish`, { method: "POST" }),
   listLeaderboardConfig: () =>
     request<PageData<Record<string, unknown>>>("/admin/leaderboards/config"),
   reorderLeaderboards: (codes: string[]) =>

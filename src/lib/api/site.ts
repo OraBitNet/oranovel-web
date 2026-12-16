@@ -1385,3 +1385,125 @@ export const siteContractApi = {
   certificate: (contractId: number) =>
     requestBlob(`/user/studio/contracts/${contractId}/certificate`, { site: true }),
 };
+
+/* ------------------------------------------------------- 前台活动中心 */
+
+/**
+ * 活动奖励配置（`RewardSpec`）。字段都按奖励类型可选：
+ * `bonus_coins` 用 `coins`/`expire_days`，`coupon` 用 `template_id`/`params`，
+ * `exposure_quota` 用 `quota`，其余类型靠 `params` 承载自定义参数。
+ */
+export interface SiteCampaignReward {
+  type: string;
+  coins?: number;
+  expire_days?: number;
+  quota?: number;
+  template_id?: number;
+  params?: unknown;
+}
+
+/** 奖励节点状态：与后端 `NodeView.Status` 对齐。 */
+export type SiteCampaignNodeStatus = "in_progress" | "claimable" | "claimed" | "grant_pending";
+
+/** 活动详情里的单个档位/奖励节点（`NodeView`）。 */
+export interface SiteCampaignNode {
+  key: string;
+  target: number;
+  progress: number;
+  status: SiteCampaignNodeStatus;
+  reward: SiteCampaignReward;
+  /** 机制自定义的附加信息，例如 task 的 `metric`。 */
+  meta?: Record<string, unknown>;
+}
+
+/**
+ * 活动展示区块（`ui_config.blocks` 的一项）。
+ *
+ * `ui_config` 在后端是不解释的 `json.RawMessage`，字段随区块类型演进，
+ * 因此这里用一个宽松的扁平形状承载所有可能的键，未知字段忽略即可。
+ */
+export interface SiteCampaignUIBlock {
+  type: string;
+  title?: string;
+  subtitle?: string;
+  image?: string;
+  link?: string;
+  metric?: string;
+  unit?: string;
+  label?: string;
+  style?: string;
+  markdown?: string;
+  text?: string;
+  code?: string;
+  month?: string;
+}
+
+export interface SiteCampaignUIConfig {
+  blocks?: SiteCampaignUIBlock[];
+}
+
+/** 活动定义（`Campaign`）。只声明前台用得到的字段，其余保持宽松。 */
+export interface SiteCampaign {
+  id?: number;
+  code: string;
+  title: string;
+  campaign_type: string;
+  status: string;
+  start_at?: string;
+  end_at?: string;
+  rule_config?: unknown;
+  ui_config?: SiteCampaignUIConfig | null;
+  version?: number;
+}
+
+/** 活动列表/详情视图（`CampaignView`）：活动本身 + 周期 + 用户进度 + 档位。 */
+export interface SiteCampaignView {
+  campaign: SiteCampaign;
+  cycle_key: string;
+  /** 指标键 -> 当前周期累计值；匿名访问为空对象。 */
+  progress: Record<string, number>;
+  nodes: SiteCampaignNode[];
+}
+
+/** 领取结果（`ClaimResult`）。`tier_key` 对通用接口即节点 key。 */
+export interface SiteCampaignClaimResult {
+  campaign_id: number;
+  campaign_code: string;
+  tier_key: string;
+  cycle_key: string;
+  coins: number;
+  lot_id?: number;
+  expires_at: string;
+  replayed: boolean;
+}
+
+/** 签到结果（`CheckinResult`）：签到日期、连签天数与是否幂等重放。 */
+export interface SiteCheckinResult {
+  date: string;
+  streak_days: number;
+  replayed: boolean;
+}
+
+/**
+ * 前台活动中心。
+ *
+ * 列表与详情匿名可读（登录态返回个人进度）；领取与签到是写操作，
+ * `Idempotency-Key` 由 client.ts 自动按请求签名生成，调用点不用管。
+ */
+export const siteCampaignApi = {
+  list: () => siteRequest<SiteCampaignView[]>("/user/campaigns"),
+
+  detail: (code: string) =>
+    siteRequest<SiteCampaignView>(`/user/campaigns/${encodeURIComponent(code)}`),
+
+  claim: (code: string, nodeKey: string) =>
+    siteMutation<SiteCampaignClaimResult>(
+      `/user/campaigns/${encodeURIComponent(code)}/claim`,
+      { method: "POST", body: { node_key: nodeKey } },
+    ),
+
+  checkin: (code: string) =>
+    siteMutation<SiteCheckinResult>(`/user/campaigns/${encodeURIComponent(code)}/checkin`, {
+      method: "POST",
+    }),
+};
