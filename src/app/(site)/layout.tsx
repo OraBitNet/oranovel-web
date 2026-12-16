@@ -10,6 +10,7 @@ const nav = [
   { href: "/", label: "首页" },
   { href: "/books", label: "书库" },
   { href: "/leaderboards", label: "排行榜" },
+  { href: "/campaign", label: "活动" },
   { href: "/lists", label: "书单" },
   { href: "/forum", label: "书友圈" },
   { href: "/vip", label: "会员" },
@@ -18,6 +19,7 @@ const nav = [
 const footerNav = [
   { href: "/books", label: "书库" },
   { href: "/leaderboards", label: "排行榜" },
+  { href: "/campaign", label: "活动" },
   { href: "/forum", label: "书友圈" },
   { href: "/vip", label: "会员" },
   { href: "/studio", label: "创作台" },

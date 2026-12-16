@@ -18,15 +18,12 @@ import { campaignApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type { CampaignRow } from "@/lib/api/types";
 import type { DataColumn } from "@/components/admin/DataTable";
+import { CampaignEditorPanel } from "@/features/campaign/CampaignEditorPanel";
 
 const PAGE_SIZE = 20;
 
-/** The server row uses `*_at` and `*_amount`; the shared type uses the friendlier aliases. */
+/** The server row uses `*_at` and `*_amount`; the shared type carries both shapes. */
 interface CampaignItem extends CampaignRow {
-  max_budget_amount?: number;
-  used_budget_amount?: number;
-  start_at?: string;
-  end_at?: string;
   stats?: {
     claimed?: number;
     grant_pending?: number;
@@ -34,15 +31,6 @@ interface CampaignItem extends CampaignRow {
     active_tiers?: number;
   };
 }
-
-const TYPE_OPTIONS = [
-  { value: "reader_task", label: "阅读宝箱" },
-  { value: "writing_contest", label: "征文活动" },
-  { value: "flash_free", label: "限时免费" },
-  { value: "recharge_promo", label: "充值促销" },
-];
-
-const TYPE_LABEL: Record<string, string> = Object.fromEntries(TYPE_OPTIONS.map((o) => [o.value, o.label]));
 
 const STATUS_META: Record<string, { label: string; tone: "success" | "info" | "neutral" | "warning" | "danger" }> = {
   draft: { label: "草稿", tone: "neutral" },
@@ -76,12 +64,20 @@ function newCampaignDefaults() {
   return { start: toLocalInput(start), end: toLocalInput(end) };
 }
 
-function CreateCampaignForm({ onDone }: { onDone: () => void }) {
+function CreateCampaignForm({
+  onDone,
+  typeOptions,
+  defaultType,
+}: {
+  onDone: () => void;
+  typeOptions: { value: string; label: string }[];
+  defaultType: string;
+}) {
   const queryClient = useQueryClient();
   const defaults = newCampaignDefaults();
   const [title, setTitle] = useState("");
   const [code, setCode] = useState("");
-  const [type, setType] = useState("reader_task");
+  const [type, setType] = useState(defaultType);
   const [budget, setBudget] = useState<number | null>(0);
   const [start, setStart] = useState(defaults.start);
   const [end, setEnd] = useState(defaults.end);
@@ -122,7 +118,7 @@ function CreateCampaignForm({ onDone }: { onDone: () => void }) {
         onChange={(event) => setCode(event.target.value)}
         required
       />
-      <Select label="活动类型" value={type} onValueChange={setType} options={TYPE_OPTIONS} />
+      <Select label="活动类型" value={type} onValueChange={setType} options={typeOptions} />
       <MoneyInput
         label="预算上限"
         currency="CNY"
@@ -171,10 +167,19 @@ export default function CampaignListPage() {
   const [page, setPage] = useState(1);
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [editing, setEditing] = useState<CampaignRow | null>(null);
+  const [editorOpen, setEditorOpen] = useState(false);
 
   const campaigns = useQuery({
     queryKey: ["campaigns", page],
     queryFn: () => campaignApi.list({ page, page_size: PAGE_SIZE }),
+  });
+
+  // 活动机制列表：类型选项与规则编辑器共用同一份缓存。
+  const mechanics = useQuery({
+    queryKey: ["campaign-mechanics"],
+    queryFn: () => campaignApi.mechanics(),
+    staleTime: 5 * 60 * 1000,
   });
 
   const setStatus = useMutation({
@@ -189,7 +194,7 @@ export default function CampaignListPage() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["campaigns"] }),
   });
 
-  const rows = ((campaigns.data?.data.items ?? []) as unknown as CampaignItem[]).map((row) => ({
+  const rows: CampaignItem[] = (campaigns.data?.data.items ?? []).map((row) => ({
     ...row,
     budget_minor: Number(row.max_budget_amount ?? row.budget_minor ?? 0),
     spent_minor: Number(row.used_budget_amount ?? row.spent_minor ?? 0),
@@ -199,13 +204,30 @@ export default function CampaignListPage() {
   const total = campaigns.data?.data.total ?? 0;
   const actionError = setStatus.error ?? resetBudget.error;
 
+  // 类型选项改由机制注册表返回；task（通用任务）排在最前作为默认类型。
+  const orderedMechanics = [...(mechanics.data?.data.items ?? [])].sort((a, b) => {
+    if (a.type === "task") return -1;
+    if (b.type === "task") return 1;
+    return a.type.localeCompare(b.type);
+  });
+  const typeOptions = orderedMechanics.map((item) => ({ value: item.type, label: item.name }));
+  const typeLabel: Record<string, string> = Object.fromEntries(
+    orderedMechanics.map((item) => [item.type, item.name]),
+  );
+  const defaultType = orderedMechanics[0]?.type ?? "task";
+
+  function openEditor(row: CampaignItem) {
+    setEditing(row);
+    setEditorOpen(true);
+  }
+
   const columns: DataColumn<CampaignItem>[] = [
     { key: "title", label: "名称" },
     {
       key: "campaign_type",
       label: "类型",
-      width: 110,
-      render: (value) => TYPE_LABEL[String(value)] ?? String(value ?? "—"),
+      width: 130,
+      render: (value) => typeLabel[String(value)] ?? String(value ?? "—"),
     },
     {
       key: "status",
@@ -260,11 +282,14 @@ export default function CampaignListPage() {
       key: "actions",
       label: "操作",
       sortable: false,
-      width: 220,
+      width: 340,
       render: (_value, row) => {
         const active = row.status === "active";
         return (
           <span className="row">
+            <Button variant="ghost" size="sm" onClick={() => openEditor(row)}>
+              编辑规则
+            </Button>
             <Button
               variant="secondary"
               size="sm"
@@ -351,9 +376,24 @@ export default function CampaignListPage() {
 
       <Drawer open={creating} onOpenChange={setCreating}>
         <DrawerContent title="新建活动" description="填写活动信息，创建后为草稿状态。" side="right">
-          {creating ? <CreateCampaignForm onDone={() => setCreating(false)} /> : null}
+          {creating ? (
+            <CreateCampaignForm
+              onDone={() => setCreating(false)}
+              typeOptions={typeOptions}
+              defaultType={defaultType}
+            />
+          ) : null}
         </DrawerContent>
       </Drawer>
+
+      <CampaignEditorPanel
+        campaign={editing}
+        open={editorOpen}
+        onOpenChange={setEditorOpen}
+        onSaved={() => {
+          void queryClient.invalidateQueries({ queryKey: ["campaigns"] });
+        }}
+      />
     </>
   );
 }

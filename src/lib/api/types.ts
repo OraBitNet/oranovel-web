@@ -511,16 +511,75 @@ export interface IdentityRow {
 
 /* ----------------------------------------------------------------- campaign */
 
+/**
+ * 后台活动行。字段名与 `campaign.Campaign` 的 JSON 标签对齐（`title` /
+ * `campaign_type` / `*_amount` / `*_at`）；旧页面读取的别名（`name` / `type` /
+ * `budget_minor` / `spent_minor` / `*_s`）保留为可选字段以便渐进迁移。
+ */
 export interface CampaignRow {
   id: number;
-  name: string;
-  type?: string;
+  code: string;
+  title: string;
+  campaign_type: string;
   status: string;
+  start_at: string;
+  end_at: string;
+  max_budget_amount: number;
+  used_budget_amount: number;
+  version: number;
+  published_at?: string | null;
+  /** 当前规则与 UI 配置，机制驱动的编辑器据此回填。 */
+  rule_config?: Record<string, unknown> | unknown;
+  ui_config?: Record<string, unknown> | unknown;
+  /** @deprecated 旧别名，等价于 `title`。 */
+  name?: string;
+  /** @deprecated 旧别名，等价于 `campaign_type`。 */
+  type?: string;
+  /** @deprecated 旧别名（minor），等价于 `max_budget_amount`。 */
   budget_minor?: number;
+  /** @deprecated 旧别名（minor），等价于 `used_budget_amount`。 */
   spent_minor?: number;
+  /** @deprecated 旧别名，等价于 `start_at`。 */
   starts_at?: string;
+  /** @deprecated 旧别名，等价于 `end_at`。 */
   ends_at?: string;
   [key: string]: unknown;
+}
+
+/**
+ * 活动机制元数据（`GET /admin/campaigns/mechanics` 的 items 元素）。
+ *
+ * `config_schema` / `ui_schema` 是机制自带的 JSON Schema，后台按 `properties`
+ * 渲染规则表单；结构随机制而异，这里用宽松类型承载。
+ */
+export interface CampaignMechanic {
+  type: string;
+  name: string;
+  description: string;
+  config_schema: Record<string, unknown>;
+  ui_schema?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+/** 保存 / 预览规则时提交的载荷。 */
+export interface CampaignConfigPayload {
+  rule_config: Record<string, unknown>;
+  ui_config: Record<string, unknown>;
+}
+
+/** 预览返回的粗略预算估算（与机制无关的通用口径）。 */
+export interface CampaignBudgetEstimate {
+  tier_count?: number;
+  coins_per_user?: number;
+  max_budget_amount?: number;
+  [key: string]: unknown;
+}
+
+/** `POST /admin/campaigns/:id/preview` 的返回：归一化规则 + 档位 + 预算估算。 */
+export interface CampaignPreviewResult {
+  rule_config: Record<string, unknown>;
+  ui_config: Record<string, unknown>;
+  budget_estimate: CampaignBudgetEstimate;
 }
 
 /* ------------------------------------------------------------------- ops */
