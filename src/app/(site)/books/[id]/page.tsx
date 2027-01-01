@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { BookHeroActions } from "@/components/site/book-hero-actions";
 import { UrgePanel } from "@/components/site/urge-panel";
 import { TocList } from "@/components/site/toc-list";

@@ -6,10 +6,10 @@ import { useMutation } from "@tanstack/react-query";
 import { systemApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 
 /**
  * Broadcast one in-site message (站内信) to every active account. This is the

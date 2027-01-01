@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import styles from "./announcement-bar.module.css";
 
 /**

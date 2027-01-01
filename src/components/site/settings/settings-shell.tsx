@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-import { Avatar } from "@/components/arc/avatar/avatar";
+import { Avatar } from "@/components/uiora/avatar/avatar";
 import { mediaUrl } from "@/lib/site";
 import type { SessionUser } from "@/lib/api/site";
 import styles from "./settings.module.css";

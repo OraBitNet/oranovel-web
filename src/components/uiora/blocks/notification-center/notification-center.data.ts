@@ -1,0 +1,42 @@
+export const notificationCenterItems = [
+  {
+    id: "n1",
+    title: "Review requested",
+    description: "Emma shared the final interaction pass for your review.",
+    time: "2m",
+    read: false,
+    actor: { name: "Emma Collins", photo: "" },
+  },
+  {
+    id: "n2",
+    title: "Handoff ready",
+    description: "Marcus prepared the component notes for the team.",
+    time: "18m",
+    read: false,
+    actor: { name: "Marcus Johnson", photo: "" },
+  },
+  {
+    id: "n3",
+    title: "A check needs attention",
+    description: "The release checklist has one open item.",
+    time: "42m",
+    read: false,
+    tone: "warning" as const,
+  },
+  {
+    id: "n4",
+    title: "Build published",
+    description: "The latest preview is ready to share.",
+    time: "1h",
+    read: true,
+    tone: "success" as const,
+  },
+  {
+    id: "n5",
+    title: "Comment resolved",
+    description: "Ava closed the note on the button states.",
+    time: "Yesterday",
+    read: true,
+    actor: { name: "Ava Mitchell", photo: "" },
+  },
+];

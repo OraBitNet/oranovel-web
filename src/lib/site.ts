@@ -55,7 +55,7 @@ export function statusLabel(status: string): string {
   }
 }
 
-/** 状态对应的 Arc Badge tone：连载是信息态，完结是完成态。 */
+/** 状态对应的 uiora Badge tone：连载是信息态，完结是完成态。 */
 export function statusTone(status: string): "neutral" | "info" | "success" | "warning" {
   switch (status) {
     case "serializing":

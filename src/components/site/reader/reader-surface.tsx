@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Copy, Link2, MessageSquarePlus } from "lucide-react";
 
-import { ContextMenu } from "@/components/arc/context-menu/context-menu";
+import { ContextMenu } from "@/components/uiora/context-menu/context-menu";
 import { useAppToast } from "@/lib/toast/app-toast";
 import { ParaCommentDrawer } from "./para-comment-drawer";
 import { useNarrow, useReaderPrefsContext } from "./reader-prefs";
@@ -26,7 +26,7 @@ interface Selection {
  *      因为触屏没有右键）；
  *   3. 打开段评抽屉。
  *
- * 为什么不用 Arc 的 ContextMenu 直接包正文？它的语义是「点击也会打开菜单」，
+ * 为什么不用 uiora 的 ContextMenu 直接包正文？它的语义是「点击也会打开菜单」，
  * 放在正文上会让每次点段落都弹菜单。这里用它，但用一层 onClick 冒泡截断
  * 掉了它的点击打开行为，只保留右键路径。
  */

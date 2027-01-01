@@ -10,11 +10,11 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
 
 import { STATUS_FILTER, statusMeta, text, timeOf } from "./userStatus";
 import { UserCreateDrawer } from "./components/UserCreateDrawer";
@@ -130,7 +130,6 @@ export default function UsersListPage() {
         <div style={{ width: 280 }}>
           <Input
             label="搜索"
-            hideLabel
             placeholder="用户名 / 昵称 / 邮箱"
             value={keywordDraft}
             onChange={(event) => setKeywordDraft(event.target.value)}
@@ -142,7 +141,6 @@ export default function UsersListPage() {
         <div style={{ width: 160 }}>
           <Select
             label="状态筛选"
-            hideLabel
             placeholder="全部状态"
             options={STATUS_FILTER}
             value={status}

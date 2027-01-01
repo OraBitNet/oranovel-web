@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
 import { siteAccountApi } from "@/lib/api/site";
 import type { NotificationItem } from "@/lib/api/site";
 import { timeText } from "@/lib/site";
@@ -16,7 +16,7 @@ import styles from "./messages.module.css";
  * 消息页。
  *
  * 从「我的」页的通知 Tab 独立成页：消息有自己的地址，可以收藏、可以从
- * 站内信跳回来。列表仍是常驻区域，不用 Arc 的 NotificationCenter——
+ * 站内信跳回来。列表仍是常驻区域，不用 uiora 的 NotificationCenter——
  * 那是为顶栏铃铛设计的浮层面板。
  *
  * 「全部已读」是前台操作，结果就地反馈（未读徽标与按钮一起消失），不弹 toast。

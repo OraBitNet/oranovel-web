@@ -10,14 +10,14 @@ import type { TicketRow } from "@/lib/api/types";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import type { BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { Select } from "@/components/arc/select/select";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { Select } from "@/components/uiora/select/select";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 
 interface TicketStatus {
   status_key: string;
@@ -213,7 +213,6 @@ export default function TicketListPage() {
         <div style={{ width: 180 }}>
           <Select
             label="状态"
-            hideLabel
             value={status || "all"}
             options={[
               { value: "todo", label: "待办" },

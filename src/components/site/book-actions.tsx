@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Bookmark, BookmarkCheck, Lock } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
-import { Switch } from "@/components/arc/switch/switch";
+import { Button } from "@/components/uiora/button/button";
+import { Switch } from "@/components/uiora/switch/switch";
 import { siteAccountApi, siteNovelApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import styles from "./book-actions.module.css";

@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { siteReviewApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import styles from "./reviews.module.css";

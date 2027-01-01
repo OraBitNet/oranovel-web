@@ -1,4 +1,4 @@
-import type { BadgeTone } from "@/components/arc/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
 
 /** 账号状态的展示口径。deleted 由软删除产生，只能展示、不能手动设置。 */
 export const STATUS_META: Record<string, { label: string; tone: BadgeTone }> = {

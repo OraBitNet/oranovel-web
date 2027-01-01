@@ -2,12 +2,12 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
 import { DataTable } from "@/components/admin/DataTable";
-import { Gauge } from "@/components/arc/gauge/gauge";
+import { Gauge } from "@/components/uiora/gauge/gauge";
 import type { DataColumn } from "@/components/admin/DataTable";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { opsApi } from "@/lib/api";

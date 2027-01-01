@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { LayoutDashboard, PenLine, Settings, UserRound } from "lucide-react";
 
-import { UserMenu } from "@/components/arc/user-menu/user-menu";
+import { UserMenu } from "@/components/uiora/user-menu/user-menu";
 import { siteAuthApi } from "@/lib/api/site";
 import { mediaUrl } from "@/lib/site";
 import styles from "@/styles/site-shell.module.css";

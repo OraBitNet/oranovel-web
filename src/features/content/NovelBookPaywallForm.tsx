@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { MoneyInput } from "@/components/arc/money-input/money-input";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Select } from "@/components/arc/select/select";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Select } from "@/components/uiora/select/select";
 import { novelApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type { NovelBook } from "@/lib/api/types";

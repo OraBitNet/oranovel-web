@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Avatar } from "@/components/arc/avatar/avatar";
-import { Badge } from "@/components/arc/badge/badge";
+import { Avatar } from "@/components/uiora/avatar/avatar";
+import { Badge } from "@/components/uiora/badge/badge";
 import { BookCard } from "@/components/site/book-card";
 import { getCached } from "@/lib/api/server";
 import { mediaUrl, siteUrl } from "@/lib/site";

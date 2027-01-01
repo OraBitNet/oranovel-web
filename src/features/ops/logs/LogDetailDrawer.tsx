@@ -2,12 +2,12 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { JsonViewer } from "@/components/arc/json-viewer/json-viewer";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { JsonViewer } from "@/components/uiora/json-viewer/json-viewer";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { opsApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import type { OpsLogItem } from "@/lib/api/types";

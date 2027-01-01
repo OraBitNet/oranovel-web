@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import { Button } from "@/components/arc/button/button";
-import { PasswordStrength, createPasswordRules } from "@/components/arc/password-strength/password-strength";
+import { Button } from "@/components/uiora/button/button";
+import { PasswordStrength, createPasswordRules } from "@/components/uiora/password-strength/password-strength";
 import { siteAuthApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import { SuccessMark, stepMotion, useStepHeight } from "./auth-primitives";
@@ -175,7 +175,6 @@ export function ResetPasswordCard({
                     shortLength={passwordMin}
                     messages={strengthMessages}
                     error={fieldError}
-                    collapseWhenEmpty
                     onChange={(event) => {
                       setPassword(event.target.value);
                       if (fieldError) setFieldError("");

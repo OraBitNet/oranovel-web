@@ -2,8 +2,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import type { AlertTone } from "@/components/arc/alert/alert";
-import type { BadgeTone } from "@/components/arc/badge/badge";
+import type { AlertTone } from "@/components/uiora/alert/alert";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
 import { opsApi } from "@/lib/api";
 import type { QueueHealthStatus } from "@/lib/api/types";
 

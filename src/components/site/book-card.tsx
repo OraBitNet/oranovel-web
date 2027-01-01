@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { chaptersText, mediaUrl, ratingText, statusLabel, statusTone, wordsText } from "@/lib/site";
 import styles from "./book-card.module.css";
 
@@ -19,10 +19,10 @@ export interface BookCardBook {
 /**
  * 作品卡片。
  *
- * 结构是「封面 + 文本列」，外层是一条 <Link>：Arc 的 Card 带 quick look
+ * 结构是「封面 + 文本列」，外层是一条 <Link>：uiora 的 Card 带 quick look
  * 与对话框，用于「同一张卡片既要点开又要预览」的场景；书库里的卡片只需要
- * 跳转，所以这里用边框 + 语义令牌排版，不引入 Arc 的 dialog。
- * 状态与评分用 Arc 的 Badge 表达，颜色语义由组件自己决定。
+ * 跳转，所以这里用边框 + 语义令牌排版，不引入 uiora 的 dialog。
+ * 状态与评分用 uiora 的 Badge 表达，颜色语义由组件自己决定。
  */
 export function BookCard({ book }: { book: BookCardBook }) {
   const cover = mediaUrl(book.cover_url);

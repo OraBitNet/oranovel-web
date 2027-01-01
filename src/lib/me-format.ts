@@ -19,7 +19,7 @@ export function durationText(seconds: number): string {
 /**
  * 把 `[from, to]` 里缺失的日期补成 count 0。
  *
- * Arc 的 ActivityHeatmap 要求「区间内缺失的日期按 0 计」，而后端只返回有阅读
+ * uiora 的 ActivityHeatmap 要求「区间内缺失的日期按 0 计」，而后端只返回有阅读
  * 记录的日期。补零必须在服务端做：客户端算日期要读时区，会让 SSR 与首帧不一致。
  *
  * `endDate` 由调用方从服务端传进来（见页面里的 `todayDate`），不用本机的今天：

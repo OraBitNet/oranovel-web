@@ -1,9 +1,9 @@
 /* Reader: chrome, paper surface, paragraph interactions, audio player.
  *
  * 结构上分两层：
- *   1. 阅读器外壳（工具条、目录栏、设置）跟着站点走，永远用 Arc 的中性色；
+ *   1. 阅读器外壳（工具条、目录栏、设置）跟着站点走，永远用 uiora 的中性色；
  *   2. 正文纸面（.article）自带 paper / plain / night 三套变量 —— 夜间模式只
- *      染纸面，不染工具条，否则搜索框、抽屉这些 Arc 组件会停在亮色上打架。
+ *      染纸面，不染工具条，否则搜索框、抽屉这些 uiora 组件会停在亮色上打架。
  *
  * 排版旋钮全部走 CSS 变量（--rd-*），由 ReaderShell 内联到根节点：
  * 字号、行高、栏宽、字体四件事改一个变量就够，不需要重新渲染正文。
@@ -388,7 +388,7 @@
   padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  /* 付费墙里是 Arc 按钮，它们跟着站点主题走而不是纸面主题：
+  /* 付费墙里是 uiora 按钮，它们跟着站点主题走而不是纸面主题：
    * 夜间模式下若沿用纸面的深色背景，深色按钮会糊在一起。 */
   background: var(--surface-muted);
   color: var(--foreground);

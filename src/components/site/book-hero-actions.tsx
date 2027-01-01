@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bookmark, BookmarkCheck, Coins } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Switch } from "@/components/arc/switch/switch";
+import { Button } from "@/components/uiora/button/button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Switch } from "@/components/uiora/switch/switch";
 import { siteAccountApi, siteNovelApi, type ChapterNav } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import styles from "./book-actions.module.css";

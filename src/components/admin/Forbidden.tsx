@@ -3,8 +3,8 @@
 import { useMemo } from "react";
 import { ShieldX } from "lucide-react";
 
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { Button } from "@/components/arc/button/button";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { Button } from "@/components/uiora/button/button";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { useAdminNavigate } from "@/lib/admin/nav";
 import { NAV_GROUPS, type NavPage } from "@/lib/admin/sections";

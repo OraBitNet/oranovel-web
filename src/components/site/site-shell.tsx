@@ -1,12 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import { ArcProvider } from "@/components/arc/lib/arc-provider";
 import { SiteSessionGuard } from "@/lib/auth/site-session-guard";
 import { AppToastProvider } from "@/lib/toast/app-toast";
 import { SiteFooter, SiteHeader, type NavItem } from "./site-header";
@@ -16,7 +13,7 @@ import styles from "@/styles/site-shell.module.css";
 /**
  * 公开站的 client boundary。
  *
- * Server Component 页面不能挂 Provider，但 Arc 组件与 TanStack Query 都要在
+ * Server Component 页面不能挂 Provider，但 uiora 组件与 TanStack Query 都要在
  * 客户端跑，顶栏又要知道当前路径才能标记激活项。于是把外壳做成客户端组件，
  * 页面内容作为 children 从 Server Component 传进来 —— children 仍是服务端
  * 渲染的，只有外壳这一层进入客户端 bundle。
@@ -55,28 +52,26 @@ export function SiteShell({
   const writing = /^\/studio\/books\/[^/]+\/chapters\//.test(pathname);
 
   return (
-    <ArcProvider link={Link} image={Image}>
-      <QueryClientProvider client={queryClient}>
-        <AppToastProvider>
-          <SiteSessionGuard loggedIn={loggedIn} />
-          {/* 推广链接落地归因：只读一次地址栏的 ?ref=，全站生效。 */}
-          <ReferralCapture />
-          <div
-            className={styles.shell}
-            data-reading={reading ? "" : undefined}
-            data-writing={writing ? "" : undefined}
+    <QueryClientProvider client={queryClient}>
+      <AppToastProvider>
+        <SiteSessionGuard loggedIn={loggedIn} />
+        {/* 推广链接落地归因：只读一次地址栏的 ?ref=，全站生效。 */}
+        <ReferralCapture />
+        <div
+          className={styles.shell}
+          data-reading={reading ? "" : undefined}
+          data-writing={writing ? "" : undefined}
+        >
+          <SiteHeader items={nav} pathname={pathname} loggedIn={loggedIn} />
+          {noticeBar}
+          <main
+            className={`${styles.main}${reading ? ` ${styles.mainReader}` : ""}${writing ? ` ${styles.mainWriter}` : ""}`}
           >
-            <SiteHeader items={nav} pathname={pathname} loggedIn={loggedIn} />
-            {noticeBar}
-            <main
-              className={`${styles.main}${reading ? ` ${styles.mainReader}` : ""}${writing ? ` ${styles.mainWriter}` : ""}`}
-            >
-              {children}
-            </main>
-            <SiteFooter items={footerNav} legalNav={legalNav} />
-          </div>
-        </AppToastProvider>
-      </QueryClientProvider>
-    </ArcProvider>
+            {children}
+          </main>
+          <SiteFooter items={footerNav} legalNav={legalNav} />
+        </div>
+      </AppToastProvider>
+    </QueryClientProvider>
   );
 }

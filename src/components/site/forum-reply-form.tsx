@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Button } from "@/components/arc/button/button";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Button } from "@/components/uiora/button/button";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { siteForumApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import styles from "./forum-thread.module.css";

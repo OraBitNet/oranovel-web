@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { ReviewComposer } from "@/components/site/review-composer";
 import { getNovel, getReviews } from "@/lib/api/catalog";
 import { siteUrl, timeText } from "@/lib/site";

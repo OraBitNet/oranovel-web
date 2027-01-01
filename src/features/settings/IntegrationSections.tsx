@@ -5,10 +5,10 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { systemApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
 
 interface IntegrationsPayload {
   meilisearch?: {

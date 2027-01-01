@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { PasswordField } from "@/components/arc/password-field/password-field";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { PasswordField } from "@/components/uiora/password-field/password-field";
 import { siteAccountApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import styles from "./recharge.module.css";

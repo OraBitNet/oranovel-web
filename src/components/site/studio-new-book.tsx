@@ -3,11 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { ApiError } from "@/lib/api/client";
 import { siteStudioApi } from "@/lib/api/site";
 import styles from "./studio-forms.module.css";

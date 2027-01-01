@@ -59,7 +59,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-  /* 触控目标至少 44px（Arc responsive 规则）。 */
+  /* 触控目标至少 44px（uiora responsive 规则）。 */
   min-height: 44px;
   padding: var(--space-3) 0;
 }

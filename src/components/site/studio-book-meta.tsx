@@ -3,12 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { FileDropzone } from "@/components/arc/file-dropzone/file-dropzone";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { FileDropzone } from "@/components/uiora/file-dropzone/file-dropzone";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { siteStudioApi } from "@/lib/api/site";
 import type { StudioBookDetail } from "@/lib/api/studio";
 import { mediaUrl } from "@/lib/site";

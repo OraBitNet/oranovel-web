@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Moon, Search, Sun, LogOut } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
+import { Button } from "@/components/uiora/button/button";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { NAV_GROUPS, findGroup, findPage, permissionForRoute } from "@/lib/admin/sections";
 import { toggleTheme, useTheme } from "@/lib/admin/theme";

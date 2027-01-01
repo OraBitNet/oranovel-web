@@ -5,13 +5,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
 import { moderationApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type { ModerationWord } from "@/lib/api/types";
@@ -149,7 +149,6 @@ export default function ModerationWordsPage() {
         <div style={{ width: "16rem" }}>
           <Input
             label="搜索词语"
-            hideLabel
             placeholder="输入关键词"
             value={keyword}
             onChange={(event) => {
@@ -161,7 +160,6 @@ export default function ModerationWordsPage() {
         <div style={{ width: "10rem" }}>
           <Select
             label="分类"
-            hideLabel
             value={category}
             onValueChange={(value) => {
               setCategory(value);

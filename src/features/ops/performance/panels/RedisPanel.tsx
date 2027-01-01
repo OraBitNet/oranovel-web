@@ -2,9 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
-import { UsageMeter } from "@/components/arc/usage-meter/usage-meter";
+import { Alert } from "@/components/uiora/alert/alert";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
+import { UsageMeter } from "@/components/uiora/usage-meter/usage-meter";
 import { opsApi } from "@/lib/api";
 
 import { PanelState } from "../PanelState";

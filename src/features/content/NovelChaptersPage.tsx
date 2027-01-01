@@ -6,10 +6,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import { ConfirmDeleteDialog } from "@/components/admin/ConfirmDeleteDialog";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Select } from "@/components/arc/select/select";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Select } from "@/components/uiora/select/select";
 import { novelApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type { NovelBook } from "@/lib/api/types";
@@ -179,7 +179,6 @@ export default function NovelChaptersPage() {
         <div style={{ width: "20rem" }}>
           <Select
             label="作品"
-            hideLabel
             value={bookId}
             onValueChange={(value) => {
               setBookId(value);

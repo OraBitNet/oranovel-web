@@ -1,0 +1,221 @@
+/*
+ * One formula colors every tone and color from the shared --tone-* family, so they read as a set in both themes:
+ *   background  tone mixed into surface (10% in light, an almost invisible 12% in dark)
+ *   text        tone darkened toward foreground (AA on the tint in light; in dark it is the bright soft color itself)
+ *   mark        icon or dot, closer to pure tone
+ *   ring        transparent by default; `outline` draws a hairline in tone
+ * All mixing happens in oklab: oklch tints drift pink after a production build.
+ */
+.badge {
+  --badge-tone: var(--text-secondary);
+  --badge-tint: 10%;
+  --badge-ink: 84%;
+  --badge-background: color-mix(
+    in oklab,
+    var(--badge-tone) var(--badge-tint),
+    var(--surface)
+  );
+  --badge-foreground: color-mix(
+    in oklab,
+    var(--badge-tone) var(--badge-ink),
+    var(--foreground)
+  );
+  --badge-color: color-mix(in oklab, var(--badge-tone) 88%, var(--foreground));
+  --badge-border: transparent;
+  --badge-radius: 6px;
+  --badge-height: 24px;
+  --badge-pad: 10px;
+  --badge-gap: 5px;
+  --badge-icon: 14px;
+  --badge-dot: 6px;
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: var(--badge-height);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border: 1px solid var(--badge-border);
+  border-radius: var(--badge-radius);
+  padding: 0 var(--badge-pad);
+  color: var(--badge-foreground);
+  background: var(--badge-background);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  /* Clipping keeps the corners clean while the badge morphs around swapping text. */
+  overflow: clip;
+  transition:
+    border-color var(--duration-standard) var(--ease-standard),
+    background-color var(--duration-standard) var(--ease-standard),
+    color var(--duration-standard) var(--ease-standard);
+}
+
+:global(:root[data-theme="dark"]) .badge {
+  --badge-tint: 12%;
+  --badge-ink: 94%;
+}
+
+.outline {
+  --badge-border: color-mix(in oklab, var(--badge-tone) 14%, var(--border));
+}
+
+:global(:root[data-theme="dark"]) .outline {
+  --badge-border: color-mix(in oklab, var(--badge-tone) 22%, var(--border));
+}
+
+/* Sizes sit on the four-point grid. Tighten the start padding next to a leading mark so the visual padding matches the end. */
+.sm {
+  --badge-height: 20px;
+  --badge-radius: 5px;
+  --badge-pad: 8px;
+  --badge-gap: 4px;
+  --badge-icon: 12px;
+  --badge-dot: 5px;
+  font-size: 11px;
+}
+
+.md {
+  --badge-height: 24px;
+  --badge-radius: 6px;
+  --badge-pad: 10px;
+  --badge-gap: 5px;
+  --badge-icon: 14px;
+  --badge-dot: 6px;
+}
+
+.lg {
+  --badge-height: 28px;
+  --badge-radius: 7px;
+  --badge-pad: 12px;
+  --badge-gap: 6px;
+  --badge-icon: 16px;
+  --badge-dot: 7px;
+  font-size: var(--text-sm);
+}
+
+/* Fully rounded, declared after the sizes so it wins over their radii. */
+.pill {
+  --badge-radius: var(--radius-pill);
+}
+
+.withIcon {
+  padding-inline-start: calc(var(--badge-pad) - 2px);
+}
+
+.withDot {
+  padding-inline-start: calc(var(--badge-pad) - 1px);
+}
+
+/* One flex line: an inline box here would sit on the text baseline and push the label off center. */
+.body {
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: var(--badge-gap);
+}
+
+.label,
+.glyph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Clip the line box to cap height and baseline so flex centering puts the text at the optical center at every size. */
+.text {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--badge-color);
+  line-height: 0;
+}
+
+.glyph > svg {
+  display: block;
+  width: var(--badge-icon);
+  height: var(--badge-icon);
+}
+
+.dot {
+  display: block;
+  width: var(--badge-dot);
+  height: var(--badge-dot);
+  flex: none;
+  border-radius: 50%;
+  background: var(--badge-color);
+}
+
+.neutral {
+  --badge-tone: var(--text-secondary);
+}
+
+.info {
+  --badge-tone: var(--info, var(--tone-sky));
+}
+
+.success {
+  --badge-tone: var(--success);
+}
+
+.warning {
+  --badge-tone: var(--warning);
+}
+
+.danger {
+  --badge-tone: var(--danger);
+}
+
+/* Category colors (method tags, labels) override tone. */
+.teal {
+  --badge-tone: var(--tone-teal);
+}
+
+.sky {
+  --badge-tone: var(--tone-sky);
+}
+
+.orchid {
+  --badge-tone: var(--tone-orchid);
+}
+
+.violet {
+  --badge-tone: var(--tone-violet);
+}
+
+.rose {
+  --badge-tone: var(--tone-rose);
+}
+
+.amber {
+  --badge-tone: var(--tone-amber);
+}
+
+/* amber is the lightest hue, so its text is darkened a little further in light mode. */
+.warning,
+.amber {
+  --badge-ink: 76%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition-duration: var(--duration-instant);
+  }
+}

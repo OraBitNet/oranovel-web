@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { Progress } from "@/components/arc/progress/progress";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Progress } from "@/components/uiora/progress/progress";
 import { CheckinButton, ClaimButton } from "@/features/campaign/CampaignActions";
 import { getUser } from "@/lib/api/server";
 import type {

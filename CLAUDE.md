@@ -7,7 +7,7 @@ Next.js 16 App Router 前端。公开站是 Server Component，管理端是客�
 - 不直连数据库、不 import Go 代码；所有数据走 `/api/v1`。
 - 公开页必须是 Server Component，并实现 `generateMetadata`。
 - 客户端组件取数用 TanStack Query，不手写 `useEffect` + `fetch`。
-- Arc 组件在 `src/components/arc/`，只按文档的 props 使用，不改造内部结构。
+- uiora 组件在 `src/components/uiora/`，只按文档的 props 使用，不改造内部结构。
 
 ## 路由
 

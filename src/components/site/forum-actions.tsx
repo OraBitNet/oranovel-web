@@ -13,7 +13,7 @@ import {
   ThumbsUp,
 } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
+import { Button } from "@/components/uiora/button/button";
 import { ApiError } from "@/lib/api/client";
 import { siteForumApi } from "@/lib/api/site";
 import styles from "./forum-actions.module.css";

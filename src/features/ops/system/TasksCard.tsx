@@ -3,16 +3,16 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
 import { DataTable } from "@/components/admin/DataTable";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { JsonViewer } from "@/components/arc/json-viewer/json-viewer";
-import { Select } from "@/components/arc/select/select";
-import { SlotText } from "@/components/arc/slot-text/slot-text";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/arc/tabs/tabs";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { JsonViewer } from "@/components/uiora/json-viewer/json-viewer";
+import { Select } from "@/components/uiora/select/select";
+import { SlotText } from "@/components/uiora/slot-text/slot-text";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import type { DataColumn } from "@/components/admin/DataTable";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { opsApi } from "@/lib/api";
@@ -250,8 +250,8 @@ function TaskHistoryPanel() {
   return (
     <div className="stack">
       <div className="toolbar">
-        <Select label="任务类型" hideLabel options={typeOptions} value={type} onValueChange={(v) => resetPage(() => setType(v))} placeholder="全部类型" />
-        <Select label="执行状态" hideLabel options={STATUS_OPTIONS} value={status} onValueChange={(v) => resetPage(() => setStatus(v))} placeholder="全部状态" />
+        <Select label="任务类型" options={typeOptions} value={type} onValueChange={(v) => resetPage(() => setType(v))} placeholder="全部类型" />
+        <Select label="执行状态" options={STATUS_OPTIONS} value={status} onValueChange={(v) => resetPage(() => setStatus(v))} placeholder="全部状态" />
         <span className="toolbar-spacer" />
         {canManage ? (
           <ConfirmMorph

@@ -4,15 +4,15 @@ import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Checkbox } from "@/components/arc/checkbox/checkbox";
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Input } from "@/components/arc/input/input";
-import { OtpInput } from "@/components/arc/otp-input/otp-input";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Checkbox } from "@/components/uiora/checkbox/checkbox";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Input } from "@/components/uiora/input/input";
+import { OtpInput } from "@/components/uiora/blocks/otp-input/otp-input";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type TFASetup, type TFAState } from "@/lib/api/site";
 import { timeText } from "@/lib/site";
@@ -29,7 +29,7 @@ import styles from "./security.module.css";
  * 密钥与备用码都只出现在 setup 的响应里，因此离开这一步就只能重新生成；
  * 界面不缓存、不回读，也不提供「稍后再看」。
  *
- * 这是 Arc 的 two-factor-setup 区块的等价实现：同一张卡片内切换步骤，
+ * 这是 uiora 的 two-factor-setup 区块的等价实现：同一张卡片内切换步骤，
  * 扫码区在窄屏上堆叠，验证码用 OTP 输入，备用码可复制或下载。
  */
 export function TwoFactorPanel() {

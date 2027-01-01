@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
-import { Switch } from "@/components/arc/switch/switch";
-import { Tabs, TabsList, TabsTrigger } from "@/components/arc/tabs/tabs";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Tabs, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { campaignApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import { useAppToast } from "@/lib/toast/app-toast";

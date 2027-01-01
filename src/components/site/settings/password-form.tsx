@@ -3,15 +3,15 @@
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { PasswordField } from "@/components/arc/password-field/password-field";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { PasswordField } from "@/components/uiora/password-field/password-field";
 import {
   PasswordStrength,
   createPasswordRules,
   type PasswordStrengthMessages,
-} from "@/components/arc/password-strength/password-strength";
+} from "@/components/uiora/password-strength/password-strength";
 import { siteAccountApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import { authErrorText } from "../auth/auth-errors";
@@ -24,7 +24,7 @@ import styles from "./settings.module.css";
  * 常驻会把整个安全分区撑长。弹窗内的错误就地显示，成功则关闭弹窗并 toast
  * 后端返回的 message。
  *
- * 新密码用 Arc 的 password-strength：强度条是建议，不是第二套策略。
+ * 新密码用 uiora 的 password-strength：强度条是建议，不是第二套策略。
  * 真正的下限仍由服务端按站点设置校验，前端只管「两次一致」这种本地规则。
  */
 const RULES = createPasswordRules({
@@ -126,7 +126,6 @@ export function PasswordForm() {
               value={newPassword}
               rules={RULES}
               messages={MESSAGES}
-              collapseWhenEmpty
               onValueChange={setNewPassword}
               required
             />

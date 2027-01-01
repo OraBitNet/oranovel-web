@@ -1,6 +1,6 @@
 "use client";
 
-import { MoneyInput } from "@/components/arc/money-input/money-input";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
 
 /** The server stores money as a decimal string ("50.00") and compares min/max in minor units. */
 export function parseMoney(value: unknown): number | null {

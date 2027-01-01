@@ -3,9 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Badge } from "@/components/uiora/badge/badge";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { oauthBindURL, siteAccountApi, type AuthOptions } from "@/lib/api/site";
 import { knownProviders, providerLabel, providerMark } from "../auth/provider-marks";
@@ -82,7 +82,7 @@ export function SsoBindings({ options }: { options: AuthOptions }) {
  * 解绑按钮。
  *
  * 用 ConfirmMorph 而不是弹窗：后果一句话说得清（随时能重新绑定），
- * Arc 的规则是这种场景就地确认，别为每个删除动作都开一个模态。
+ * uiora 的规则是这种场景就地确认，别为每个删除动作都开一个模态。
  * tone="neutral" 而不是 danger：这是可逆操作，不是破坏性操作。
  */
 function UnbindButton({ provider, onDone }: { provider: string; onDone: () => void }) {

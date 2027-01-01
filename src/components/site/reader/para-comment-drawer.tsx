@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { MessageSquare } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Button } from "@/components/uiora/button/button";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { siteReviewApi, type ParaComment } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import styles from "./reader.module.css";

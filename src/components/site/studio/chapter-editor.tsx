@@ -18,13 +18,13 @@ import {
   X,
 } from "lucide-react";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import { ApiError } from "@/lib/api/client";
 import { siteStudioApi, type StudioChapterResult } from "@/lib/api/site";

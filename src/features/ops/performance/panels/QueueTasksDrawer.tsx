@@ -3,16 +3,16 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { ActionButton } from "@/components/arc/action-button/action-button";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
+import { ActionButton } from "@/components/uiora/action-button/action-button";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
 import { DataTable } from "@/components/admin/DataTable";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { LineChart } from "@/components/arc/line-chart/line-chart";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { LineChart } from "@/components/uiora/line-chart/line-chart";
 import type { DataColumn } from "@/components/admin/DataTable";
-import type { LineChartDatum } from "@/components/arc/line-chart/line-chart";
+import type { LineChartDatum } from "@/components/uiora/line-chart/line-chart";
 import { opsApi } from "@/lib/api";
 import type { ActiveTask, QueueInfo } from "@/lib/api/types";
 import { useAppToast } from "@/lib/toast/app-toast";

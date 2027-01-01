@@ -11,17 +11,17 @@ import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
 import { OrderedRows } from "@/components/admin/OrderedRows";
 import type { OrderedRowItem } from "@/components/admin/OrderedRows";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Select } from "@/components/arc/select/select";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Switch } from "@/components/arc/switch/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/arc/tabs/tabs";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Select } from "@/components/uiora/select/select";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 
 import { LevelRulesPanel } from "./LevelRulesPanel";
 
@@ -443,7 +443,6 @@ export default function LevelBadgesPage() {
               <div style={{ width: 240 }}>
                 <Input
                   label="用户关键词"
-                  hideLabel
                   placeholder="用户名 / 昵称"
                   value={keywordDraft}
                   onChange={(event) => setKeywordDraft(event.target.value)}

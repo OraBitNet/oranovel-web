@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
 import { opsApi } from "@/lib/api";
 
 import { CardState, InfoCard, InfoRow } from "./CardState";

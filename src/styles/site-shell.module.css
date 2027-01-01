@@ -1,7 +1,7 @@
 /* Public site shell and page layouts.
  *
  * Layout only: spacing, column widths, sticky bars. Every colour, border,
- * radius and type size comes from an Arc token, so both themes work without
+ * radius and type size comes from a uiora token, so both themes work without
  * a second stylesheet.
  */
 
@@ -392,7 +392,7 @@
   gap: var(--space-2);
 }
 
-/* Error text under a form. Pair with Arc's Input `error` prop where possible. */
+/* Error text under a form. Pair with uiora's Input `error` prop where possible. */
 .formError {
   color: var(--danger);
   font-size: var(--text-sm);

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-import { SortableDataTable } from "@/components/arc/sortable-data-table/sortable-data-table";
-import type { DataColumn, SortState } from "@/components/arc/sortable-data-table/sortable-data-table";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Pagination } from "@/components/arc/pagination/pagination";
+import { SortableDataTable } from "@/components/uiora/sortable-data-table/sortable-data-table";
+import type { DataColumn, SortState } from "@/components/uiora/sortable-data-table/sortable-data-table";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Pagination } from "@/components/uiora/pagination/pagination";
 
 export type { DataColumn, SortState };
 
@@ -28,7 +28,7 @@ interface DataTableProps<T extends Record<string, unknown>> {
 }
 
 /**
- * One data region: the Arc table, plus the loading, empty, error and paging
+ * One data region: the uiora table, plus the loading, empty, error and paging
  * states it does not carry itself. Every list page goes through this so the
  * same four states look the same everywhere.
  */

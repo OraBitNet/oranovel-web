@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
 
 export const CLEAR_SECRET = "__JIO_CLEAR_SECRET__";
 
@@ -29,7 +29,7 @@ interface SecretFieldProps {
  * of type="password" inputs makes Chrome treat the whole page as a login form
  * and autofill unrelated fields; the old Vue admin hit exactly that.
  *
- * Arc's Input has no trailing slot, so the reveal and clear controls are
+ * uiora's Input has no trailing slot, so the reveal and clear controls are
  * positioned inside the field's own box: the wrapper is relative, the buttons
  * sit at its right edge, and the input reserves room for them with padding so
  * typed text never runs underneath.

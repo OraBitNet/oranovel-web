@@ -57,7 +57,7 @@ const noopSubscribe = () => () => {};
  *
  * 用 useSyncExternalStore 而不是 useEffect + setState：后者在 React 19 的
  * lint 里会被判为「在 effect 里同步 setState」，而且会多一次渲染。
- * 这个 hook 与 Arc 自己判断「是否水合完成」用的是同一套写法。
+ * 这个 hook 与 uiora 自己判断「是否水合完成」用的是同一套写法。
  */
 export function usePasskeySupported(): boolean {
   return useSyncExternalStore(noopSubscribe, passkeySupported, () => false);

@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Smartphone } from "lucide-react";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
 import { useAppToast } from "@/lib/toast/app-toast";
 import {
   PhoneCodeDialog,

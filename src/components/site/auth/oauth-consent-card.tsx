@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Checkbox } from "@/components/arc/checkbox/checkbox";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Checkbox } from "@/components/uiora/checkbox/checkbox";
 import { siteAuthApi } from "@/lib/api/site";
 import { authErrorText } from "./auth-errors";
 import styles from "./auth-card.module.css";

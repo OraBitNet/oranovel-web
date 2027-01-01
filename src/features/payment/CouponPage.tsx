@@ -10,19 +10,19 @@ import { useAppToast } from "@/lib/toast/app-toast";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import type { BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { MoneyInput } from "@/components/arc/money-input/money-input";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Select } from "@/components/arc/select/select";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Select } from "@/components/uiora/select/select";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 
 const PAGE_SIZE = 20;
 
@@ -618,7 +618,6 @@ export default function CouponPage() {
         <div style={{ width: 260 }}>
           <Input
             label="关键词"
-            hideLabel
             placeholder="券码 / 标题"
             value={keywordDraft}
             onChange={(event) => setKeywordDraft(event.target.value)}
@@ -630,7 +629,6 @@ export default function CouponPage() {
         <div style={{ width: 180 }}>
           <Select
             label="状态"
-            hideLabel
             value={status || "all"}
             options={STATUS_OPTIONS}
             onValueChange={(next) => {

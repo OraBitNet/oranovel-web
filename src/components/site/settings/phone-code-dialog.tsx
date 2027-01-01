@@ -4,11 +4,11 @@ import { useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { Smartphone } from "lucide-react";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Input } from "@/components/arc/input/input";
-import { OtpInput } from "@/components/arc/otp-input/otp-input";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Input } from "@/components/uiora/input/input";
+import { OtpInput } from "@/components/uiora/blocks/otp-input/otp-input";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";

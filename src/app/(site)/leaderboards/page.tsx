@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { getCached } from "@/lib/api/server";
 import { siteUrl } from "@/lib/site";
 import styles from "@/styles/site-shell.module.css";

@@ -4,10 +4,10 @@ import Link from "next/link";
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { SearchField } from "@/components/arc/search-field/search-field";
-import { Select } from "@/components/arc/select/select";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { SearchField } from "@/components/uiora/search-field/search-field";
+import { Select } from "@/components/uiora/select/select";
 import { siteCatalogApi, type TocLastRead, type TocPage } from "@/lib/api/site";
 import { accessLabel, accessTone } from "@/lib/site";
 import styles from "./reader.module.css";
@@ -16,7 +16,7 @@ import styles from "./reader.module.css";
 const PAGE_SIZE = 100;
 
 /**
- * 抽屉里滚动的是 Arc Drawer 的 body（overflow:auto），不是我们自己的容器：
+ * 抽屉里滚动的是 uiora Drawer 的 body（overflow:auto），不是我们自己的容器：
  * 向上找第一个真正可滚动的祖先，跳过那些内容还没撑开的中间层。
  */
 function scrollParentOf(node: HTMLElement | null): HTMLElement | null {
@@ -108,7 +108,7 @@ export function ReaderToc({
     [meta.volumes, meta.total],
   );
 
-  // 把当前章滚到视野中间。抽屉里滚动的是 Arc Drawer 的 body，因此用 rect 差值
+  // 把当前章滚到视野中间。抽屉里滚动的是 uiora Drawer 的 body，因此用 rect 差值
   // 计算 —— offsetTop 依赖 offsetParent，在抽屉里会算偏。
   useEffect(() => {
     if (!isDefaultView) return;
@@ -152,7 +152,6 @@ export function ReaderToc({
       {volumeOptions.length > 0 ? (
         <Select
           label="分卷"
-          hideLabel
           value={String(volumeId)}
           options={volumeOptions}
           onValueChange={(value) => setVolumeId(Number(value))}

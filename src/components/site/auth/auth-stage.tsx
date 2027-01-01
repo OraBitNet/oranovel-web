@@ -10,7 +10,7 @@ import styles from "./auth-stage.module.css";
 /**
  * 登录 / 注册页的全屏框架。
  *
- * 结构与 Arc 的 login-centered 区块一致（同心圆背景、顶栏、居中卡片、页脚），
+ * 结构与 uiora 的 login-centered 区块一致（同心圆背景、顶栏、居中卡片、页脚），
  * 但卡片内容换成我们的真实流程。原区块的卡片把模拟账户、passkey 与 SSO
  * 全写在同一个组件里；这里只保留「框」，让两个页面各自决定卡片里放什么。
  *
