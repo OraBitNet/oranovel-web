@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { VipPurchasePanel } from "@/components/site/vip-purchase";
 import { getUser } from "@/lib/api/server";
 import { siteUrl } from "@/lib/site";

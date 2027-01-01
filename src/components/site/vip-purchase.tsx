@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 import { siteAccountApi } from "@/lib/api/site";
 import { request } from "@/lib/api/client";
 import { useAppToast } from "@/lib/toast/app-toast";

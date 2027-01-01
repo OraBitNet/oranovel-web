@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
 import { siteCampaignApi, type SiteCampaignNodeStatus } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 

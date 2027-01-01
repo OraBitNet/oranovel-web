@@ -10,16 +10,16 @@ import type { LedgerAccount } from "@/lib/api/types";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Input } from "@/components/arc/input/input";
-import { MoneyInput } from "@/components/arc/money-input/money-input";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Select } from "@/components/arc/select/select";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Input } from "@/components/uiora/input/input";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Select } from "@/components/uiora/select/select";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 
 type Tab = "accounts" | "ledger" | "reconcile";
 
@@ -279,7 +279,6 @@ export default function LedgerPage() {
             <div style={{ width: 240 }}>
               <Input
                 label="关键词"
-                hideLabel
                 placeholder={tab === "accounts" ? "用户名 / 昵称" : "操作键 / 关联键"}
                 value={keywordDraft}
                 onChange={(event) => setKeywordDraft(event.target.value)}

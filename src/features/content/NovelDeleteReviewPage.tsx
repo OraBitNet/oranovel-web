@@ -6,15 +6,15 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { Select } from "@/components/arc/select/select";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { Select } from "@/components/uiora/select/select";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { novelApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type { NovelDeleteRequest } from "@/lib/api/types";
@@ -147,7 +147,6 @@ export default function NovelDeleteReviewPage() {
       <div className="toolbar">
         <Select
           label="范围"
-          hideLabel
           value={state}
           onValueChange={(next) => {
             setState(next);

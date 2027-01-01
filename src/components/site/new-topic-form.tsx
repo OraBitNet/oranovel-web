@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { ApiError } from "@/lib/api/client";
 import { siteForumApi } from "@/lib/api/site";
 import styles from "./forum-actions.module.css";

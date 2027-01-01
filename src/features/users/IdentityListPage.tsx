@@ -10,14 +10,14 @@ import type { IdentityRow } from "@/lib/api/types";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import type { BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { Select } from "@/components/arc/select/select";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { Select } from "@/components/uiora/select/select";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 
 const STATUS_OPTIONS = [
   { value: "todo", label: "待审核" },
@@ -154,7 +154,6 @@ export default function IdentityListPage() {
         <div style={{ width: 180 }}>
           <Select
             label="状态"
-            hideLabel
             value={status || "all"}
             options={STATUS_OPTIONS}
             onValueChange={(next) => {

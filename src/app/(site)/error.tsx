@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
 import styles from "@/components/site/content-page.module.css";
 
 /**

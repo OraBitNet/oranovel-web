@@ -6,10 +6,10 @@ import { useQuery } from "@tanstack/react-query";
 import { systemApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 
 function timeOf(value: unknown): string {
   if (value === null || value === undefined || value === "") return "—";

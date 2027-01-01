@@ -6,12 +6,12 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { usersApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { PasswordField } from "@/components/arc/password-field/password-field";
-import { Select } from "@/components/arc/select/select";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { PasswordField } from "@/components/uiora/password-field/password-field";
+import { Select } from "@/components/uiora/select/select";
 
 interface UserCreateDrawerProps {
   open: boolean;

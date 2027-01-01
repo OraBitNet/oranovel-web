@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { FieldRenderer } from "@/features/settings/FieldRenderer";
 import { isFieldVisible } from "@/features/settings/fieldDependency";
 import { opsApi } from "@/lib/api";

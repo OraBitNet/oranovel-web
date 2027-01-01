@@ -3,10 +3,10 @@
 import { useId, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Switch } from "@/components/arc/switch/switch";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Switch } from "@/components/uiora/switch/switch";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type NotificationPrefs } from "@/lib/api/site";
 import { SaveBar } from "./save-bar";

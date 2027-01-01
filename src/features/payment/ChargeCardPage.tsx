@@ -10,18 +10,18 @@ import { useAppToast } from "@/lib/toast/app-toast";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import type { BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { MoneyInput } from "@/components/arc/money-input/money-input";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Select } from "@/components/arc/select/select";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Select } from "@/components/uiora/select/select";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 
 const PAGE_SIZE = 20;
 
@@ -450,7 +450,6 @@ export default function ChargeCardPage() {
         <div style={{ width: 180 }}>
           <Select
             label="状态"
-            hideLabel
             value={status || "all"}
             options={STATUS_OPTIONS}
             onValueChange={(next) => {
@@ -462,7 +461,6 @@ export default function ChargeCardPage() {
         <div style={{ width: 160 }}>
           <Select
             label="类型"
-            hideLabel
             value={type || "all"}
             options={TYPE_OPTIONS}
             onValueChange={(next) => {
@@ -474,7 +472,6 @@ export default function ChargeCardPage() {
         <div style={{ width: 180 }}>
           <Input
             label="批次"
-            hideLabel
             placeholder="批次 ID"
             value={batchDraft}
             onChange={(event) => setBatchDraft(event.target.value)}
@@ -486,7 +483,6 @@ export default function ChargeCardPage() {
         <div style={{ width: 200 }}>
           <Input
             label="卡号"
-            hideLabel
             placeholder="卡号关键词"
             value={keywordDraft}
             onChange={(event) => setKeywordDraft(event.target.value)}

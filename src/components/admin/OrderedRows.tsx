@@ -6,7 +6,7 @@ import { AnimatePresence, Reorder, motion, useDragControls, useMotionValue, useR
 import type { Transition } from "motion/react";
 import { ChevronDown, GripVertical } from "lucide-react";
 
-import { motionTokens } from "@/components/arc/lib/motion-tokens";
+import { motionTokens } from "@/components/uiora/lib/motion-tokens";
 
 /**
  * One row of an `OrderedRows` list.
@@ -46,7 +46,7 @@ const settle: Transition = { bounceStiffness: 520, bounceDamping: 40 };
  * A vertical list that reorders by drag or arrow keys and expands one row at a
  * time to edit in place.
  *
- * It is the same motion Reorder engine the Arc ReorderableList uses (dragging
+ * It is the same motion Reorder engine the uiora ReorderableList uses (dragging
  * only starts from the grip, neighbours glide on a spring, keyboard arrows move
  * a focused row), extended with an inline editor slot. It is controlled:
  * persist `onReorder`'s order when it changes.

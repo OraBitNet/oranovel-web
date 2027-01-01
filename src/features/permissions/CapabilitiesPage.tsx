@@ -6,10 +6,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { permissionsApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Switch } from "@/components/arc/switch/switch";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Switch } from "@/components/uiora/switch/switch";
 import { useSavedFlash } from "@/lib/admin/use-saved-flash";
 
 interface CapColumn {

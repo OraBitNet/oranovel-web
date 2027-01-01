@@ -189,7 +189,7 @@ export interface ReferralStats {
  * 金额列都是最小单位（分）；展示用的十进制字符串在 `/user/me/referral` 的
  * 汇总字段里，明细表要自己除 100。
  *
- * 用 type 而不是 interface：Arc 的 SortableDataTable 要求
+ * 用 type 而不是 interface：uiora 的 SortableDataTable 要求
  * `T extends Record<string, unknown>`，interface 没有索引签名会过不了约束。
  */
 export type CommissionRow = {

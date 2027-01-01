@@ -3,12 +3,12 @@
 import { useId, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Slider } from "@/components/arc/slider/slider";
-import { Switch } from "@/components/arc/switch/switch";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Slider } from "@/components/uiora/slider/slider";
+import { Switch } from "@/components/uiora/switch/switch";
 import { siteReaderApi } from "@/lib/api/site";
 import {
   READER_PREFS_DEFAULT,

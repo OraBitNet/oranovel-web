@@ -4,8 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Input } from "@/components/arc/input/input";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Input } from "@/components/uiora/input/input";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type SessionUser } from "@/lib/api/site";
 import { AvatarEditor } from "./avatar-editor";

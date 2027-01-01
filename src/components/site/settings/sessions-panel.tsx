@@ -2,10 +2,10 @@
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi } from "@/lib/api/site";
 import { timeText } from "@/lib/site";

@@ -2,7 +2,7 @@
 
 import type { SchemaField } from "@/lib/api/types";
 import { OrderedRows } from "@/components/admin/OrderedRows";
-import { Button as ArcButton } from "@/components/arc/button/button";
+import { Button as UioraButton } from "@/components/uiora/button/button";
 import { FieldRenderer } from "./FieldRenderer";
 
 interface ListFieldProps {
@@ -66,12 +66,12 @@ export function ListField({ field, value, onChange }: ListFieldProps) {
             />
           ))}
           <div className="ordered-row-actions">
-            <ArcButton
+            <UioraButton
               variant="ghost"
               onClick={() => onChange(entries.filter((_, i) => i !== index))}
             >
               删除这条
-            </ArcButton>
+            </UioraButton>
           </div>
         </div>
       ),
@@ -89,7 +89,7 @@ export function ListField({ field, value, onChange }: ListFieldProps) {
         empty={<p className="form-row-help">还没有条目，点下方按钮添加。</p>}
       />
       <div className="row" style={{ marginTop: "var(--space-3)" }}>
-        <ArcButton
+        <UioraButton
           variant="secondary"
           size="sm"
           onClick={() => {
@@ -101,7 +101,7 @@ export function ListField({ field, value, onChange }: ListFieldProps) {
           }}
         >
           添加一条
-        </ArcButton>
+        </UioraButton>
       </div>
     </div>
   );

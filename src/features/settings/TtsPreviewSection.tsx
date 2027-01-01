@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { Combobox } from "@/components/arc/combobox/combobox";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Combobox } from "@/components/uiora/combobox/combobox";
 import { settingsApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import { useAppToast } from "@/lib/toast/app-toast";
@@ -160,7 +160,6 @@ export function TtsPreviewSection({ values, setValue }: IntegrationSectionProps)
                   description={catalog.label}
                   placeholder="搜索音色名称、描述或场景"
                   emptyMessage="没有匹配的音色"
-                  placement="top"
                 />
                 {selected ? (
                   <p className="form-row-help">

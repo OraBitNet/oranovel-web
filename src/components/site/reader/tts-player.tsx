@@ -5,11 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Headphones, Loader2, Pause, Play, RotateCw, Sparkles, Volume2, VolumeX, X } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
-import { motionTokens } from "@/components/arc/lib/motion-tokens";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Slider } from "@/components/arc/slider/slider";
-import { Switch } from "@/components/arc/switch/switch";
+import { Button } from "@/components/uiora/button/button";
+import { motionTokens } from "@/components/uiora/lib/motion-tokens";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Slider } from "@/components/uiora/slider/slider";
+import { Switch } from "@/components/uiora/switch/switch";
 import { siteNovelApi } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
 import styles from "./reader.module.css";
@@ -369,7 +369,6 @@ export function TtsPlayer({
                         {...reveal}
                       >
                         <Slider
-                          hideLabel
                           label="音量"
                           value={muted ? 0 : Math.round(volume * 100)}
                           min={0}

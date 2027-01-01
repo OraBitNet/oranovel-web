@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { getCached, getUser } from "@/lib/api/server";
 import { NewTopicForm } from "@/components/site/new-topic-form";
 import { siteUrl, timeText } from "@/lib/site";

@@ -9,15 +9,15 @@ import type { MembershipPlan } from "@/lib/api/types";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { OrderedRows } from "@/components/admin/OrderedRows";
 import type { OrderedRowItem } from "@/components/admin/OrderedRows";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Input } from "@/components/arc/input/input";
-import { MoneyInput } from "@/components/arc/money-input/money-input";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Switch } from "@/components/arc/switch/switch";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Input } from "@/components/uiora/input/input";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Switch } from "@/components/uiora/switch/switch";
 
 function priceOf(plan: MembershipPlan): number {
   if (typeof plan.price_minor === "number") return plan.price_minor;

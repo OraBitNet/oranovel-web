@@ -3,9 +3,9 @@
 import { useEffect } from "react";
 import type { ComponentType } from "react";
 
-import { Button } from "@/components/arc/button/button";
-import { Alert } from "@/components/arc/alert/alert";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Button } from "@/components/uiora/button/button";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { PageHeader } from "@/components/admin/PageHeader";
 
 import { useSectionForm } from "./useSectionForm";

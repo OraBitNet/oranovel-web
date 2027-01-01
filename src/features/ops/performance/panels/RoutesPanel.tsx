@@ -2,13 +2,13 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { DataTable } from "@/components/admin/DataTable";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
 import type { DataColumn } from "@/components/admin/DataTable";
 import { opsApi } from "@/lib/api";
 import type { RouteSnapshot } from "@/lib/api/types";
-import { BarChart } from "@/components/arc/bar-chart/bar-chart";
+import { BarChart } from "@/components/uiora/bar-chart/bar-chart";
 
 import { PanelState } from "../PanelState";
 import { METHOD_COLOR, formatNumber } from "../shared";

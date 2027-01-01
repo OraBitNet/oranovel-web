@@ -1,13 +1,13 @@
 "use client";
 
 import type { SchemaField } from "@/lib/api/types";
-import { Input } from "@/components/arc/input/input";
-import { ColorPicker } from "@/components/arc/color-picker/color-picker";
-import { Textarea } from "@/components/arc/textarea/textarea";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Select } from "@/components/arc/select/select";
-import { Switch } from "@/components/arc/switch/switch";
-import { Alert } from "@/components/arc/alert/alert";
+import { Input } from "@/components/uiora/input/input";
+import { ColorPicker } from "@/components/uiora/color-picker/color-picker";
+import { Textarea } from "@/components/uiora/textarea/textarea";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Select } from "@/components/uiora/select/select";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Alert } from "@/components/uiora/alert/alert";
 
 import { MoneyField } from "./fields/MoneyField";
 import { ListField } from "./ListField";
@@ -23,7 +23,7 @@ interface FieldRendererProps {
 }
 
 /**
- * Map one server schema field to an Arc control.
+ * Map one server schema field to a uiora control.
  *
  * Only the seven types the server actually emits are handled; anything else
  * falls back to a text input rather than disappearing.

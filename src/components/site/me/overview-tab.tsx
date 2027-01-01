@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ActivityHeatmap } from "@/components/arc/activity-heatmap/activity-heatmap";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
-import { Progress } from "@/components/arc/progress/progress";
+import { ActivityHeatmap } from "@/components/uiora/activity-heatmap/activity-heatmap";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
+import { Progress } from "@/components/uiora/progress/progress";
 import { decodeReadingMetadata } from "@/lib/api/site";
 import type { ReadingItem } from "@/lib/api/site";
 import type { AccountOverview } from "@/lib/api/account";
@@ -163,7 +163,7 @@ function ContinueReading({ item }: { item: ReadingItem }) {
         <span className={styles.readingMeta}>
           {[meta.author_name, item.progress_label].filter(Boolean).join(" · ")}
         </span>
-        {/* showValue 让 Arc 自己渲染百分比数字（tabular、到位时打勾），
+        {/* showValue 让 uiora 自己渲染百分比数字（tabular、到位时打勾），
             标签只说明这一行是什么，不重复数字。 */}
         <Progress value={percent} label="阅读进度" showValue />
       </span>

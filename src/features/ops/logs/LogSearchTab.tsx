@@ -5,17 +5,17 @@ import { useQuery } from "@tanstack/react-query";
 import { SearchX } from "lucide-react";
 
 import { DataTable } from "@/components/admin/DataTable";
-import { ActionButton } from "@/components/arc/action-button/action-button";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { DateRangePicker } from "@/components/arc/date-range-picker/date-range-picker";
-import type { DateRange, DateRangePreset } from "@/components/arc/date-range-picker/date-range-picker";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { Input } from "@/components/arc/input/input";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
-import { Select } from "@/components/arc/select/select";
-import { SlotText } from "@/components/arc/slot-text/slot-text";
+import { ActionButton } from "@/components/uiora/action-button/action-button";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { DateRangePicker } from "@/components/uiora/date-range-picker/date-range-picker";
+import type { DateRange, DateRangePreset } from "@/components/uiora/date-range-picker/date-range-picker";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { Input } from "@/components/uiora/input/input";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
+import { Select } from "@/components/uiora/select/select";
+import { SlotText } from "@/components/uiora/slot-text/slot-text";
 import { opsApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type { OpsLogItem } from "@/lib/api/types";
@@ -206,7 +206,6 @@ export function LogSearchTab() {
         />
         <div style={{ width: "9rem" }}>
           <Select
-            hideLabel
             label="分类"
             value={category}
             onValueChange={(value) => {
@@ -218,7 +217,6 @@ export function LogSearchTab() {
         </div>
         <div style={{ width: "8rem" }}>
           <Select
-            hideLabel
             label="级别"
             value={level}
             onValueChange={(value) => {
@@ -230,7 +228,6 @@ export function LogSearchTab() {
         </div>
         <div style={{ width: "16rem" }}>
           <Input
-            hideLabel
             label="搜索"
             placeholder="关键词、请求号或业务号，回车搜索"
             value={keywordInput}

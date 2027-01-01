@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
+import { Badge } from "@/components/uiora/badge/badge";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 import type { ShelfItem } from "@/lib/api/site";
 import { mediaUrl, statusLabel, statusTone } from "@/lib/site";
 import styles from "./shelf.module.css";

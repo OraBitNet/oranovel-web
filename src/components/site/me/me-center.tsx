@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 
-import { Avatar } from "@/components/arc/avatar/avatar";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/arc/tabs/tabs";
+import { Avatar } from "@/components/uiora/avatar/avatar";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import { siteAuthApi } from "@/lib/api/site";
 import { mediaUrl } from "@/lib/site";
 import type { AccountOverview } from "@/lib/api/account";
@@ -21,7 +21,7 @@ import styles from "./me-center.module.css";
  * 「我的」页外壳：身份卡 + 三个 Tab。
  *
  * 身份卡常驻在 Tab 之外：它回答「我是谁」，不管当前在看哪个面板都成立。
- * 三个面板是同一个账号的对等方面，所以用 Arc 的 Tabs（它本就是为「同一对象
+ * 三个面板是同一个账号的对等方面，所以用 uiora 的 Tabs（它本就是为「同一对象
  * 的对等面板」设计的），而不是拆成三个路由或一屏平铺。
  *
  * 通知与设置不在 Tab 里：它们是可深链、可收藏的独立页面（/messages 与
@@ -106,7 +106,7 @@ export function MeCenter({
         </div>
         <div className={styles.identityActions}>
           {/* 全页唯一的主操作是充值，其余入口一律 secondary 或 ghost：
-              Arc 规则「一个界面一个 primary button」。 */}
+              uiora 规则「一个界面一个 primary button」。 */}
           <Link href="/recharge" className={styles.primaryLink}>
             充值书币
           </Link>

@@ -4,24 +4,24 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FileSignature, ScrollText } from "lucide-react";
 
-import { Badge, type BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { FilterToolbar, type FilterChip } from "@/components/arc/filter-toolbar/filter-toolbar";
-import { Input } from "@/components/arc/input/input";
-import { MoneyInput } from "@/components/arc/money-input/money-input";
-import { OtpInput } from "@/components/arc/otp-input/otp-input";
-import { Pagination } from "@/components/arc/pagination/pagination";
-import { RadioCards } from "@/components/arc/radio-cards/radio-cards";
-import { ScrollArea } from "@/components/arc/scroll-area/scroll-area";
-import { Select } from "@/components/arc/select/select";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { SortableDataTable, type DataColumn } from "@/components/arc/sortable-data-table/sortable-data-table";
-import { Stepper, type StepperStep } from "@/components/arc/stepper/stepper";
-import { Switch } from "@/components/arc/switch/switch";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Badge, type BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { FilterToolbar, type FilterChip } from "@/components/uiora/filter-toolbar/filter-toolbar";
+import { Input } from "@/components/uiora/input/input";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
+import { OtpInput } from "@/components/uiora/blocks/otp-input/otp-input";
+import { Pagination } from "@/components/uiora/pagination/pagination";
+import { RadioCards } from "@/components/uiora/radio-cards/radio-cards";
+import { ScrollArea } from "@/components/uiora/scroll-area/scroll-area";
+import { Select } from "@/components/uiora/select/select";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { SortableDataTable, type DataColumn } from "@/components/uiora/sortable-data-table/sortable-data-table";
+import { Stepper, type StepperStep } from "@/components/uiora/stepper/stepper";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import {
   siteContractApi,
   siteStudioApi,
@@ -62,7 +62,7 @@ const steps: StepperStep[] = [
   { id: "confirm", label: "核对提交", description: "确认后进入运营审核" },
 ];
 
-/** 表格行必须是 type alias 才能满足 Arc 的 Record<string, unknown> 约束。 */
+/** 表格行必须是 type alias 才能满足 uiora 的 Record<string, unknown> 约束。 */
 type ContractRow = {
   id: number;
   title: string;

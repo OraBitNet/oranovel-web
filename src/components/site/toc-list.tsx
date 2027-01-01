@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import type { TocEntry } from "@/lib/api/catalog";
 import { accessLabel, accessTone } from "@/lib/site";
 import styles from "@/styles/site-shell.module.css";
 
 /**
  * 目录列表。纯展示，链接由服务端拼好 —— 章节页是动态内容，
- * 这里不做任何客户端预取。付费状态用 Arc 的 Badge 表达。
+ * 这里不做任何客户端预取。付费状态用 uiora 的 Badge 表达。
  */
 export function TocList({ bookId, items }: { bookId: number; items: TocEntry[] }) {
   if (items.length === 0) {

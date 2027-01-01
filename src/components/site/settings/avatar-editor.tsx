@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Avatar } from "@/components/arc/avatar/avatar";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Avatar } from "@/components/uiora/avatar/avatar";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi } from "@/lib/api/site";
 import { mediaUrl } from "@/lib/site";

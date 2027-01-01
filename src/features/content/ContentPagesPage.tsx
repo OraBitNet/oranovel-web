@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
-import { Switch } from "@/components/arc/switch/switch";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
+import { Switch } from "@/components/uiora/switch/switch";
 import { ConfirmDeleteDialog } from "@/components/admin/ConfirmDeleteDialog";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
@@ -221,7 +221,6 @@ export default function ContentPagesPage() {
       <div className={styles.filters}>
         <Select
           label="类型"
-          hideLabel
           value={kind}
           onValueChange={(value) => {
             setKind(value);
@@ -235,7 +234,6 @@ export default function ContentPagesPage() {
         />
         <Select
           label="状态"
-          hideLabel
           value={status}
           onValueChange={(value) => {
             setStatus(value);
@@ -250,7 +248,6 @@ export default function ContentPagesPage() {
         />
         <Input
           label="搜索"
-          hideLabel
           placeholder="按标题或地址搜索"
           value={keyword}
           onChange={(event) => {

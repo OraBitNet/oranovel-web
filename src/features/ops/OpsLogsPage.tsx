@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/arc/tabs/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import { useAuth } from "@/lib/auth/AuthProvider";
 
 import { LogMaintenanceTab } from "./logs/LogMaintenanceTab";

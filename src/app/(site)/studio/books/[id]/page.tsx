@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { PenLine, Search } from "lucide-react";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { StudioPaywallPanel } from "@/components/site/studio-paywall";
 import { StudioBookMetaPanel } from "@/components/site/studio-book-meta";
 import { getStudioBook, getStudioTaxonomy } from "@/lib/api/studio";

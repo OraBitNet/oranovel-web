@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useAdminNavigate, useQueryParam } from "@/lib/admin/nav";
 import { useQuery } from "@tanstack/react-query";
 
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Alert } from "@/components/arc/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Alert } from "@/components/uiora/alert/alert";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { ApiError } from "@/lib/api/client";
 import { installApi } from "@/lib/api";

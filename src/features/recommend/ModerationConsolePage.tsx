@@ -4,14 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { HoldToConfirm } from "@/components/arc/hold-to-confirm/hold-to-confirm";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { HoldToConfirm } from "@/components/uiora/hold-to-confirm/hold-to-confirm";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { moderationApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 

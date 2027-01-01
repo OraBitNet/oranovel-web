@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/arc/badge/badge";
+import { Badge } from "@/components/uiora/badge/badge";
 import { AdoptButton, ReplyLikeButton, TopicActions } from "@/components/site/forum-actions";
 import { ForumReplyForm } from "@/components/site/forum-reply-form";
 import { getCached, getUser } from "@/lib/api/server";

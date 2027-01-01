@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, List, Settings2 } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Slider } from "@/components/arc/slider/slider";
-import { Switch } from "@/components/arc/switch/switch";
+import { Button } from "@/components/uiora/button/button";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Slider } from "@/components/uiora/slider/slider";
+import { Switch } from "@/components/uiora/switch/switch";
 import type { TocLastRead, TocPage } from "@/lib/api/site";
 import { ReaderPrefsContext, useNarrow, useReaderPrefs } from "./reader-prefs";
 import { ReaderDock } from "./reader-dock";

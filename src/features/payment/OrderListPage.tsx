@@ -10,16 +10,16 @@ import type { OrderRow } from "@/lib/api/types";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import type { BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { Drawer, DrawerContent, useDrawerItem } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { Drawer, DrawerContent, useDrawerItem } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 
 const STATUS_OPTIONS = [
   { value: "all", label: "全部状态" },
@@ -205,7 +205,6 @@ export default function OrderListPage() {
         <div style={{ width: 260 }}>
           <Input
             label="关键词"
-            hideLabel
             placeholder="订单号 / 用户 ID"
             value={keywordDraft}
             onChange={(event) => setKeywordDraft(event.target.value)}
@@ -217,7 +216,6 @@ export default function OrderListPage() {
         <div style={{ width: 180 }}>
           <Select
             label="状态"
-            hideLabel
             value={status || "all"}
             options={STATUS_OPTIONS}
             onValueChange={(next) => {

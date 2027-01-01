@@ -5,12 +5,12 @@ import { useMutation } from "@tanstack/react-query";
 
 import { paymentApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
-import { Alert } from "@/components/arc/alert/alert";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Input } from "@/components/arc/input/input";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Input } from "@/components/uiora/input/input";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 
 import { coin, coinsToMinor } from "../userStatus";
 

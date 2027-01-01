@@ -8,13 +8,13 @@ import { apiErrorMessage } from "@/lib/api/error-message";
 import { useAppToast } from "@/lib/toast/app-toast";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable, type DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Checkbox } from "@/components/arc/checkbox/checkbox";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Input } from "@/components/arc/input/input";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Checkbox } from "@/components/uiora/checkbox/checkbox";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Input } from "@/components/uiora/input/input";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import type { AdminRoleRow, PermissionRow } from "@/lib/api/types";
 
 /** 权限点分组的展示名；未登记的分组直接显示原始 key，不静默丢数据。 */

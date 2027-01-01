@@ -1,0 +1,21 @@
+.list { display: grid; gap: var(--space-2); width: 100%; margin: 0; padding: 0; list-style: none; }
+/* 拖动与让位动画挂在 Reorder.Item 上，外观放在行本身：motion 会往 item 写内联 z-index，抬起的层叠只能写在行上。 */
+.slot { min-width: 0; }
+.row { position: relative; display: flex; min-width: 0; align-items: center; gap: var(--space-3); min-height: 54px; border: 1px solid var(--border); border-radius: var(--radius-control); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2); background: var(--surface); box-shadow: var(--shadow-resting); color: var(--foreground); }
+/* 抬起的阴影单独一层淡入，行移动时不必重绘逐渐变大的阴影。 */
+.row::after { position: absolute; inset: -1px; border-radius: inherit; box-shadow: var(--shadow-floating); content: ""; opacity: 0; pointer-events: none; transition: opacity var(--duration-standard) var(--ease-standard); }
+/* 拖动、按住手柄和键盘抬起时，把行提到邻项之上。 */
+.row[data-lifted] { z-index: 1; }
+.row[data-lifted]::after { opacity: 1; transition-duration: var(--duration-fast); }
+/* 36px 手柄落在行内 8px 的内边距里，圆角与行同心。 */
+.handle { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 0; border-radius: calc(var(--radius-control) - var(--space-2)); background: var(--surface-muted); color: var(--text-muted); cursor: grab; touch-action: none; transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard); }
+.row[data-lifted] .handle { background: var(--border); color: var(--foreground); cursor: grabbing; }
+.handle:active { cursor: grabbing; }
+.copy { display: grid; min-width: 0; gap: 2px; }
+.copy strong { overflow: hidden; font-size: var(--text-sm); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.copy small { overflow: hidden; color: var(--text-muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+.position { position: relative; display: grid; margin-left: auto; color: var(--text-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.digits { display: block; grid-area: 1 / 1; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .handle:hover { color: var(--foreground); } }
+@media (prefers-reduced-motion: reduce) { .row::after, .row[data-lifted]::after, .handle { transition: none; } }

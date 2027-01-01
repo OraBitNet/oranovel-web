@@ -115,9 +115,9 @@
   color: var(--foreground);
 }
 
-/* Search input and its submit button, sized to match Arc controls. The input
+/* Search input and its submit button, sized to match uiora controls. The input
  * is a plain element because this form is a GET navigation, not a client
- * component; it borrows the control tokens so it still looks like Arc. */
+ * component; it borrows the control tokens so it still looks like uiora. */
 .search {
   flex: 1;
   min-width: 0;

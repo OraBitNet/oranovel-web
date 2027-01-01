@@ -2,10 +2,10 @@
 
 import type { ReactNode } from "react";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { apiErrorMessage } from "@/lib/api/error-message";
 
 /** 面板共用的错误文案入口，实现与全站一致。 */

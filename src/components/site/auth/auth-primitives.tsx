@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, type MotionValue, type Transition, type Variants } from "motion/react";
 
-import { motionTokens } from "@/components/arc/lib/motion-tokens";
+import { motionTokens } from "@/components/uiora/lib/motion-tokens";
 import styles from "./auth-card.module.css";
 
 /**

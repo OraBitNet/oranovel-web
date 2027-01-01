@@ -238,7 +238,7 @@
   text-decoration-color: currentColor;
 }
 
-/* 字段级错误：Arc 的 Input 自带提示行，这里的两个例外是
+/* 字段级错误：uiora 的 Input 自带提示行，这里的两个例外是
  * 没有自描述的控件（确认密码走 PasswordField）与 Checkbox。 */
 .fieldError {
   margin: var(--space-1) 0 0;
@@ -317,7 +317,7 @@
   gap: var(--space-2);
 }
 
-/* 第三方按钮长成 Arc 次级按钮的样子：同样的高度、边框与圆角，
+/* 第三方按钮长成 uiora 次级按钮的样子：同样的高度、边框与圆角，
  * 但它必须是 <a>，因为要整页跳转。 */
 .ssoLink {
   display: inline-flex;

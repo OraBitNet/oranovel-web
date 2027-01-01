@@ -1,4 +1,4 @@
-/* Filter strips: chips that behave like Arc's segmented control but wrap a
+/* Filter strips: chips that behave like uiora's segmented control but wrap a
  * real navigation. Keeping them anchors means every filter state is a URL,
  * so the back button, sharing and prefetch all work without JS. */
 

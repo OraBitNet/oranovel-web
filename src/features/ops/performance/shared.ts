@@ -1,4 +1,4 @@
-import type { BadgeProps } from "@/components/arc/badge/badge";
+import type { BadgeProps } from "@/components/uiora/badge/badge";
 
 export const RANGE_OPTIONS = [
   { value: "5m", label: "5 分钟" },

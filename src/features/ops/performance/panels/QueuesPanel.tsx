@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { BarChart } from "@/components/arc/bar-chart/bar-chart";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { BarChart } from "@/components/uiora/bar-chart/bar-chart";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
 import { useAuth } from "@/lib/auth/AuthProvider";

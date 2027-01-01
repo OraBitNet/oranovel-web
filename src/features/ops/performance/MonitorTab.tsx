@@ -3,18 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { ActionButton } from "@/components/arc/action-button/action-button";
-import { Alert } from "@/components/arc/alert/alert";
-import { BrushChart } from "@/components/arc/brush-chart/brush-chart";
-import { Button } from "@/components/arc/button/button";
-import { LineChart } from "@/components/arc/line-chart/line-chart";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Switch } from "@/components/arc/switch/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/arc/tabs/tabs";
-import { UsageMeter } from "@/components/arc/usage-meter/usage-meter";
-import type { LineChartDatum, LineChartSeries } from "@/components/arc/line-chart/line-chart";
+import { ActionButton } from "@/components/uiora/action-button/action-button";
+import { Alert } from "@/components/uiora/alert/alert";
+import { BrushChart } from "@/components/uiora/brush-chart/brush-chart";
+import { Button } from "@/components/uiora/button/button";
+import { LineChart } from "@/components/uiora/line-chart/line-chart";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
+import { UsageMeter } from "@/components/uiora/usage-meter/usage-meter";
+import type { LineChartDatum, LineChartSeries } from "@/components/uiora/line-chart/line-chart";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { opsApi } from "@/lib/api";
 

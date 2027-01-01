@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Progress } from "@/components/arc/progress/progress";
+import { Button } from "@/components/uiora/button/button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Progress } from "@/components/uiora/progress/progress";
 import {
   siteAccountApi,
   siteNovelApi,

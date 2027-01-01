@@ -42,7 +42,7 @@ function todayDate(): string {
  * Server Component。
  *
  * 页面容器由 SiteShell 的 .main 提供（max-width 1120px），这里不再套一层，
- * 避免双重 gutter：Arc 的规则是「一个页面一个容器」。
+ * 避免双重 gutter：uiora 的规则是「一个页面一个容器」。
  */
 export default async function MePage({ searchParams }: { searchParams: SearchParams }) {
   const jar = await cookies();

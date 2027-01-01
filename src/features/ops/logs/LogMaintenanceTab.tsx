@@ -3,14 +3,14 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { ActionButton } from "@/components/arc/action-button/action-button";
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { DatePicker } from "@/components/arc/date-picker/date-picker";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { TimePicker } from "@/components/arc/time-picker/time-picker";
+import { ActionButton } from "@/components/uiora/action-button/action-button";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { DatePicker } from "@/components/uiora/date-picker/date-picker";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { TimePicker } from "@/components/uiora/time-picker/time-picker";
 import { useAppToast } from "@/lib/toast/app-toast";
 import { FieldRenderer } from "@/features/settings/FieldRenderer";
 import { isFieldVisible } from "@/features/settings/fieldDependency";

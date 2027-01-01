@@ -5,16 +5,16 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { FileDropzone } from "@/components/arc/file-dropzone/file-dropzone";
-import { Input } from "@/components/arc/input/input";
-import { SearchField } from "@/components/arc/search-field/search-field";
-import { Select } from "@/components/arc/select/select";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { FileDropzone } from "@/components/uiora/file-dropzone/file-dropzone";
+import { Input } from "@/components/uiora/input/input";
+import { SearchField } from "@/components/uiora/search-field/search-field";
+import { Select } from "@/components/uiora/select/select";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { novelApi, usersApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type { NovelBook, NovelTag, UserRow } from "@/lib/api/types";
@@ -409,7 +409,7 @@ function NovelBookEditor({
 /**
  * 作者改派。
  *
- * Arc 的 Combobox 自己做本地过滤、拿不到输入串，无法驱动服务端搜索；
+ * uiora 的 Combobox 自己做本地过滤、拿不到输入串，无法驱动服务端搜索；
  * 因此这里用 SearchField + 结果按钮组合成一个异步选择器，选中后回显 Badge。
  */
 function AuthorPicker({

@@ -6,17 +6,17 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Accordion } from "@/components/arc/accordion/accordion";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import type { BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent } from "@/components/arc/dialog/dialog";
-import { Drawer, DrawerContent } from "@/components/arc/drawer/drawer";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
-import { SplitButton } from "@/components/arc/split-button/split-button";
-import { Textarea } from "@/components/arc/textarea/textarea";
+import { Accordion } from "@/components/uiora/accordion/accordion";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { Drawer, DrawerContent } from "@/components/uiora/drawer/drawer";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
+import { SplitButton } from "@/components/uiora/split-button/split-button";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { contractsApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
 import type {
@@ -246,7 +246,6 @@ export default function ContractTemplatesPage() {
       <div className="toolbar">
         <Select
           label="类型"
-          hideLabel
           value={kind}
           options={KIND_OPTIONS}
           onValueChange={(value) => {
@@ -256,7 +255,6 @@ export default function ContractTemplatesPage() {
         />
         <Select
           label="状态"
-          hideLabel
           value={status}
           options={STATUS_OPTIONS}
           onValueChange={(value) => {
@@ -266,7 +264,6 @@ export default function ContractTemplatesPage() {
         />
         <Input
           label="搜索"
-          hideLabel
           placeholder="按模板键或标题搜索"
           value={keyword}
           onChange={(event) => {

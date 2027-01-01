@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
 import { apiErrorMessage } from "@/lib/api/error-message";
 
 /** One card on the system info page: a header row, then its body. */

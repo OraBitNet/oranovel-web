@@ -8,12 +8,12 @@ import { apiErrorMessage } from "@/lib/api/error-message";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import type { DataColumn } from "@/components/admin/DataTable";
-import { Alert } from "@/components/arc/alert/alert";
-import { Badge } from "@/components/arc/badge/badge";
-import type { BadgeTone } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { Input } from "@/components/arc/input/input";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { Input } from "@/components/uiora/input/input";
 
 type CommissionRow = Record<string, unknown>;
 
@@ -126,7 +126,6 @@ export default function CommissionListPage() {
         <div style={{ width: 260 }}>
           <Input
             label="用户关键词"
-            hideLabel
             placeholder="推广人 ID / 用户名"
             value={keywordDraft}
             onChange={(event) => setKeywordDraft(event.target.value)}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
 import { getCached } from "@/lib/api/server";
 import styles from "@/styles/site-shell.module.css";
 import listStyles from "@/components/site/rank-list.module.css";

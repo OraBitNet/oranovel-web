@@ -1,14 +1,14 @@
 /* Admin application styles.
  *
- * Arc's foundation.css owns the tokens, the reset, and the focus rules. This
+ * uiora's foundation.css owns the tokens, the reset, and the focus rules. This
  * file only carries the app shell layout: sidebar, top bar, content column, and
  * the few structural bits a page needs. Everything with an appearance comes
- * from Arc components or the semantic classes below, built from tokens.
+ * from uiora components or the semantic classes below, built from tokens.
  */
 
-/* Arc 设计令牌与重置。必须排在所有 Arc 组件样式之前：组件样式依赖
+/* uiora 设计令牌与重置。必须排在所有 uiora 组件样式之前：组件样式依赖
  * :root 上的 --space-* / --background / --accent 等变量。 */
-@import "../components/arc/foundation.css";
+@import "../components/uiora/foundation.css";
 
 @import "@fontsource-variable/geist/wght.css";
 @import "@fontsource-variable/inter/wght.css";
@@ -22,7 +22,7 @@
     system-ui, sans-serif;
 }
 
-/* Arc's foundation.css carries tokens, theme, and focus rules but no box-sizing
+/* uiora's foundation.css carries tokens, theme, and focus rules but no box-sizing
  * reset (upstream ships none), so controls that set width: 100% and then add
  * padding plus a 1px border spill past their column under the browser default
  * of content-box. Reset once here; the public site gets the same from Tailwind's
@@ -285,7 +285,7 @@ h4 {
   overflow: hidden;
 }
 
-/* 含取色器的分组放开裁剪：Arc 取色器的面板是绝对定位浮层，会被上面的
+/* 含取色器的分组放开裁剪：uiora 取色器的面板是绝对定位浮层，会被上面的
    overflow:hidden 整个切掉。行边线都落在中段，放开后圆角外观不变。 */
 .form-group-open {
   overflow: visible;
@@ -585,7 +585,7 @@ h4 {
   background: oklch(0% 0 0 / 0.4);
 }
 
-/* 压过 Arc Button 模块里的 .button { display: inline-flex }：同一特异度
+/* 压过 uiora Button 模块里的 .button { display: inline-flex }：同一特异度
    时 CSS 模块通常排在全局样式之后，普通类名会输。 */
 .admin-topbar .admin-mobile-bar {
   display: none;
@@ -652,7 +652,7 @@ h4 {
 /* ----------------------------------------------------------- secret field */
 
 /*
- * Arc's Input has no trailing slot, so a reveal control has to sit inside the
+ * uiora's Input has no trailing slot, so a reveal control has to sit inside the
  * field's own box. The wrapper is the positioning context; the actions align to
  * the input row (not the whole field, which also holds label and help), and the
  * input reserves room for them so typed text never slides underneath.
@@ -694,7 +694,7 @@ h4 {
 /*
  * The shared shape for lists that a person orders and edits in place. Rows lift
  * on press, neighbours glide, and one row at a time opens its editor. Colours,
- * radii, and motion come from the Arc tokens so it reads as the same system as
+ * radii, and motion come from the uiora tokens so it reads as the same system as
  * the tables it replaces.
  */
 .ordered-rows {
@@ -908,7 +908,7 @@ button.ordered-row-summary {
 }
 
 /* A message cell that reads as text until pointed at, then opens the record.
- * A bare button, not an Arc ghost button: primary buttons inside a row would
+ * A bare button, not a uiora ghost button: primary buttons inside a row would
  * compete with the page action, and this is a link-like affordance on text. */
 .log-message {
   display: block;

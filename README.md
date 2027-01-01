@@ -11,10 +11,10 @@ OraBit 小说平台的前端：Next.js 16 App Router + TypeScript + Tailwind CSS
 ```
 src/app/(site)/          公开站（Server Components，带顶栏页脚）
 src/app/admin/           管理端
-  layout.tsx             Arc 令牌 + 主题预引导 + noindex
+  layout.tsx             uiora 令牌 + 主题预引导 + noindex
   login/  setup/         公开（带 Providers，无侧栏）
   (panel)/               Providers → RequireAuth → AdminShell，下面 46 个页面
-src/components/arc/      Arc UI（上游源码，勿手改内部结构）
+src/components/uiora/      uiora（上游源码，勿手改内部结构）
 src/components/site/     公开站组件
 src/components/admin/    后台外壳与 Providers
 src/features/            后台 46 个业务页面（"use client"）
@@ -30,7 +30,7 @@ scripts/gen-admin-routes.mjs  由 sections.ts 生成 (panel) 下的路由薄壳
 - 鉴权：`AdminProviders`（QueryClient）→ `RequireAuth`（会话恢复 + 跳登录）→ `AdminShell`。
 - access token 只在内存；刷新页面时用 HttpOnly 的 `oranovel_admin_refresh` Cookie
   静默换新，因此刷新后不会掉线。
-- 后台样式来自 Arc 的 `foundation.css`（在 `src/styles/globals.css` 里 @import），
+- 后台样式来自 uiora 的 `foundation.css`（在 `src/styles/globals.css` 里 @import），
   主题在首帧前由内联脚本写入 `<html data-theme>`，暗色模式不闪白。
 
 ## 检查

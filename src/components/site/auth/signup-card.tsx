@@ -5,12 +5,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Mail } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
-import { Checkbox } from "@/components/arc/checkbox/checkbox";
-import { Input } from "@/components/arc/input/input";
-import { OtpInput } from "@/components/arc/otp-input/otp-input";
-import { PasswordField } from "@/components/arc/password-field/password-field";
-import { PasswordStrength, createPasswordRules } from "@/components/arc/password-strength/password-strength";
+import { Button } from "@/components/uiora/button/button";
+import { Checkbox } from "@/components/uiora/checkbox/checkbox";
+import { Input } from "@/components/uiora/input/input";
+import { OtpInput } from "@/components/uiora/blocks/otp-input/otp-input";
+import { PasswordField } from "@/components/uiora/password-field/password-field";
+import { PasswordStrength, createPasswordRules } from "@/components/uiora/password-strength/password-strength";
 import { site } from "@/lib/site";
 import { siteAuthApi, type AuthOptions } from "@/lib/api/site";
 import { useAppToast } from "@/lib/toast/app-toast";
@@ -385,7 +385,6 @@ export function SignupCard({
                     shortLength={reg.password_min}
                     messages={strengthMessages}
                     error={shown("password")}
-                    collapseWhenEmpty
                     onChange={(event) => setPassword(event.target.value)}
                     onBlur={() => mark("password")}
                     readOnly={busy !== null}

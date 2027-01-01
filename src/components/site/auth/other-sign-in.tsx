@@ -2,7 +2,7 @@
 
 import { FingerprintPattern } from "lucide-react";
 
-import { Button } from "@/components/arc/button/button";
+import { Button } from "@/components/uiora/button/button";
 import { oauthStartURL, type AuthOptions } from "@/lib/api/site";
 import { knownProviders, providerLabel, providerMark } from "./provider-marks";
 import { usePasskeySupported } from "./passkey";

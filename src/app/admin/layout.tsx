@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * 在首帧之前把主题写到 <html>：Arc 的暗色变量挂在 :root[data-theme="dark"]，
+ * 在首帧之前把主题写到 <html>：uiora 的暗色变量挂在 :root[data-theme="dark"]，
  * 若等到 hydration 后再设置，暗色用户会看到一次白闪。
  *
  * 这是一段内联脚本，必须在 head 中同步执行，因此不能用组件状态。
@@ -18,7 +18,7 @@ const THEME_BOOTSTRAP = `(function(){try{var t=localStorage.getItem("oranovel.ad
 /**
  * 管理端根布局。
  *
- * 这一层只做三件事：加载 Arc 的设计令牌与后台外壳样式、预置主题、
+ * 这一层只做三件事：加载 uiora 的设计令牌与后台外壳样式、预置主题、
  * 把后台排除在抓取之外。Providers 与外壳在 (panel) 分组里，
  * 登录页与安装向导因此不带侧栏，也不必等鉴权完成。
  */

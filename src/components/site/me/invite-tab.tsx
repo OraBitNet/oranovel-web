@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
-import { Pagination } from "@/components/arc/pagination/pagination";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { SortableDataTable, type DataColumn } from "@/components/arc/sortable-data-table/sortable-data-table";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
+import { Pagination } from "@/components/uiora/pagination/pagination";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { SortableDataTable, type DataColumn } from "@/components/uiora/sortable-data-table/sortable-data-table";
 import { siteAccountApi, type CommissionRow, type ReferralStats } from "@/lib/api/site";
 import { timeText } from "@/lib/site";
 import styles from "./invite.module.css";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/arc/button/button";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
+import { Button } from "@/components/uiora/button/button";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
 import { BookCard } from "@/components/site/book-card";
 import { getCategories, getNovels } from "@/lib/api/catalog";
 import { siteUrl } from "@/lib/site";

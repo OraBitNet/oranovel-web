@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Button } from "@/components/arc/button/button";
-import { Input } from "@/components/arc/input/input";
-import { Select } from "@/components/arc/select/select";
+import { Button } from "@/components/uiora/button/button";
+import { Input } from "@/components/uiora/input/input";
+import { Select } from "@/components/uiora/select/select";
 import { siteStudioApi } from "@/lib/api/site";
 import type { StudioBookDetail } from "@/lib/api/studio";
 import { useAppToast } from "@/lib/toast/app-toast";

@@ -11,13 +11,13 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@/components/arc",
+    "components": "@/components/uiora",
     "utils": "@/lib/utils",
-    "ui": "@/components/arc",
+    "ui": "@/components/uiora",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
   "registries": {
-    "@uiarc": "https://uiarc.dev/r/{name}.json"
+    "@uiora": "https://registry.orabit.net/r/{name}.json"
   }
 }

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import { Button } from "@/components/arc/button/button";
+import { Button } from "@/components/uiora/button/button";
 import styles from "./settings.module.css";
 
 /**

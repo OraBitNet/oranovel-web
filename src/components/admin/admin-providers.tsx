@@ -9,7 +9,7 @@ import { AuthProvider } from "@/lib/auth/AuthProvider";
 /**
  * 管理端的 client boundary。
  *
- * 之所以整段都在 client：Arc 组件、TanStack Query 与 AuthProvider 都依赖
+ * 之所以整段都在 client：uiora 组件、TanStack Query 与 AuthProvider 都依赖
  * 浏览器 API（localStorage / window），而公开页是纯 Server Component，
  * 两者共享同一个根布局，只能在 /admin 这一层划出边界。
  *

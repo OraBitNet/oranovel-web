@@ -4,11 +4,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { settingsApi } from "@/lib/api";
 import { apiErrorMessage } from "@/lib/api/error-message";
-import { Alert } from "@/components/arc/alert/alert";
-import { Button } from "@/components/arc/button/button";
-import { NumberField } from "@/components/arc/number-field/number-field";
-import { Skeleton } from "@/components/arc/skeleton/skeleton";
-import { Switch } from "@/components/arc/switch/switch";
+import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Switch } from "@/components/uiora/switch/switch";
 import { useSavedFlash } from "@/lib/admin/use-saved-flash";
 
 interface ThresholdRow {

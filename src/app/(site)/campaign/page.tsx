@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Badge } from "@/components/arc/badge/badge";
-import { EmptyState } from "@/components/arc/empty-state/empty-state";
+import { Badge } from "@/components/uiora/badge/badge";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
 import { getCached } from "@/lib/api/server";
 import type { SiteCampaignView } from "@/lib/api/site";
 import { siteUrl } from "@/lib/site";

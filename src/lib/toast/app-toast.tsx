@@ -15,7 +15,7 @@ import {
   useToastStack,
   type ToastOptions,
   type ToastType,
-} from "@/components/arc/toast-stack/toast-stack";
+} from "@/components/uiora/toast-stack/toast-stack";
 import { apiErrorCopy, isAbortError } from "@/lib/api/error-message";
 
 /** 按类型固定生命周期：成功短暂停留，警告与错误留出阅读时间，loading 等 update。 */

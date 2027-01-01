@@ -2,13 +2,13 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { Alert } from "@/components/arc/alert/alert";
+import { Alert } from "@/components/uiora/alert/alert";
 import { DataTable } from "@/components/admin/DataTable";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
-import { Treemap } from "@/components/arc/treemap/treemap";
-import { UsageMeter } from "@/components/arc/usage-meter/usage-meter";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
+import { Treemap } from "@/components/uiora/treemap/treemap";
+import { UsageMeter } from "@/components/uiora/usage-meter/usage-meter";
 import type { DataColumn } from "@/components/admin/DataTable";
-import type { TreemapNode } from "@/components/arc/treemap/treemap";
+import type { TreemapNode } from "@/components/uiora/treemap/treemap";
 import { opsApi } from "@/lib/api";
 import type { DBQueryStat } from "@/lib/api/types";
 

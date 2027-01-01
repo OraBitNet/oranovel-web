@@ -3,9 +3,9 @@
 import { useCallback, useRef, useState } from "react";
 
 import { PageHeader } from "@/components/admin/PageHeader";
-import { ActionButton } from "@/components/arc/action-button/action-button";
-import { ConfirmMorph } from "@/components/arc/confirm-morph/confirm-morph";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/arc/tabs/tabs";
+import { ActionButton } from "@/components/uiora/action-button/action-button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { opsApi } from "@/lib/api";
 import { useAppToast } from "@/lib/toast/app-toast";
