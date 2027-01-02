@@ -20,7 +20,15 @@ const ACCEPT = "image/png,image/jpeg,image/gif";
  * 上传后服务端负责居中裁剪、按后台「头像尺寸」缩放并压缩，前端只负责选文件
  * 与就地反馈 —— 不在浏览器里做裁剪，避免两套尺寸口径。
  */
-export function AvatarEditor({ name, src }: { name: string; src?: string }) {
+export function AvatarEditor({
+  id,
+  name,
+  src,
+}: {
+  id?: string;
+  name: string;
+  src?: string;
+}) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const toast = useAppToast();
@@ -45,7 +53,7 @@ export function AvatarEditor({ name, src }: { name: string; src?: string }) {
   });
 
   return (
-    <div className={styles.wrap}>
+    <div id={id} className={styles.wrap}>
       <div className={styles.row}>
         <Avatar name={name} src={mediaUrl(src)} size="lg" />
         {src ? (

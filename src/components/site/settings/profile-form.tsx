@@ -1,17 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 
-import { ActionButton } from "@/components/uiora/action-button/action-button";
 import { Alert } from "@/components/uiora/alert/alert";
-import { Button } from "@/components/uiora/button/button";
 import { Input } from "@/components/uiora/input/input";
-import { Kbd } from "@/components/uiora/kbd/kbd";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type SessionUser } from "@/lib/api/site";
 import { AvatarEditor } from "./avatar-editor";
+import { SettingsSaveDock } from "./settings-save-dock";
 import styles from "./settings.module.css";
 
 /**
@@ -32,12 +31,12 @@ function normalize(user: SessionUser): Draft {
 
 export function ProfileForm({ user }: { user: SessionUser }) {
   const router = useRouter();
-  const saveButtonId = useId();
   const [baseline, setBaseline] = useState<Draft>(() => normalize(user));
   const [name, setName] = useState(baseline.name);
   const [bio, setBio] = useState(baseline.bio);
   const [website, setWebsite] = useState(baseline.website);
   const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
 
   const changes =
     (name.trim() !== baseline.name ? 1 : 0) +
@@ -54,8 +53,13 @@ export function ProfileForm({ user }: { user: SessionUser }) {
     onSuccess: (_res, draft) => {
       setBaseline(draft);
       setError("");
+      setSaved(true);
       // 侧栏的身份卡是服务端渲染的，改完昵称/头像要让它重新取数。
       router.refresh();
+    },
+    onError: (err) => {
+      setSaved(false);
+      setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试");
     },
   });
 
@@ -64,102 +68,103 @@ export function ProfileForm({ user }: { user: SessionUser }) {
     setBio(baseline.bio);
     setWebsite(baseline.website);
     setError("");
+    setSaved(false);
+  }
+
+  function submit() {
+    if (changes === 0 || save.isPending) return;
+    setSaved(false);
+    setError("");
+    save.mutate({
+      name: name.trim(),
+      bio,
+      website: website.trim(),
+    });
   }
 
   return (
     <div className={styles.stack}>
-      <AvatarEditor name={baseline.name} src={user.avatar_url} />
+      <AvatarEditor id="profile-avatar" name={baseline.name} src={user.avatar_url} />
 
       <form
-        className={styles.form}
+        className={`${styles.form} ${styles.fieldGrid}`}
         onSubmit={(event) => {
           event.preventDefault();
-          document.getElementById(saveButtonId)?.click();
+          submit();
         }}
         noValidate
       >
         {error ? (
-          <Alert tone="danger" title="资料未保存">
-            {error}
-          </Alert>
-        ) : null}
-        <Input
-          label="昵称"
-          value={name}
-          maxLength={60}
-          required
-          onChange={(event) => {
-            setName(event.target.value);
-            setError("");
-          }}
-        />
-        <Input
-          label="简介"
-          description="一句话介绍自己，会显示在个人主页。"
-          value={bio}
-          maxLength={500}
-          onChange={(event) => {
-            setBio(event.target.value);
-            setError("");
-          }}
-        />
-        <Input
-          label="个人网站"
-          type="url"
-          placeholder="https://"
-          value={website}
-          onChange={(event) => {
-            setWebsite(event.target.value);
-            setError("");
-          }}
-        />
-
-        <div className={styles.actionBar}>
-          <p className={styles.actionStatus} role="status">
-            {changes > 0 ? `${changes} 项更改未保存` : "个人资料已同步"}
-          </p>
-          <div className={styles.actions}>
-            {changes > 0 ? (
-              <>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={save.isPending}
-                  onClick={discard}
-                >
-                  放弃更改
-                </Button>
-                <Kbd
-                  keys="mod+s"
-                  size="sm"
-                  listen
-                  onTrigger={() => document.getElementById(saveButtonId)?.click()}
-                />
-              </>
-            ) : null}
-            <ActionButton
-              id={saveButtonId}
-              type="button"
-              label="保存资料"
-              pendingLabel="正在保存"
-              successLabel="资料已保存"
-              disabled={changes === 0}
-              onAction={async () => {
-                setError("");
-                await save.mutateAsync({
-                  name: name.trim(),
-                  bio,
-                  website: website.trim(),
-                });
-              }}
-              onActionError={(err) =>
-                setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试")
-              }
-            />
+          <div className={styles.fieldWide}>
+            <Alert tone="danger" title="资料未保存">
+              {error}
+            </Alert>
           </div>
+        ) : null}
+        <div
+          className={styles.controlBlock}
+          data-dirty={name.trim() !== baseline.name || undefined}
+        >
+          <Input
+            id="profile-name"
+            label="昵称"
+            value={name}
+            maxLength={60}
+            required
+            onChange={(event) => {
+              setName(event.target.value);
+              setError("");
+              setSaved(false);
+            }}
+          />
+        </div>
+        <div
+          className={styles.controlBlock}
+          data-dirty={website.trim() !== baseline.website || undefined}
+        >
+          <Input
+            id="profile-website"
+            label="个人网站"
+            type="url"
+            placeholder="https://"
+            value={website}
+            onChange={(event) => {
+              setWebsite(event.target.value);
+              setError("");
+              setSaved(false);
+            }}
+          />
+        </div>
+        <div
+          className={`${styles.fieldWide} ${styles.controlBlock}`}
+          data-dirty={bio !== baseline.bio || undefined}
+        >
+          <Textarea
+            id="profile-bio"
+            label="简介"
+            description="一句话介绍自己，会显示在个人主页。"
+            rows={4}
+            value={bio}
+            maxLength={500}
+            onChange={(event) => {
+              setBio(event.target.value);
+              setError("");
+              setSaved(false);
+            }}
+          />
         </div>
       </form>
+
+      <SettingsSaveDock
+        count={changes}
+        saving={save.isPending}
+        saved={saved}
+        onSavedDismiss={() => setSaved(false)}
+        saveLabel="保存资料"
+        savedLabel="个人资料已保存"
+        onSave={submit}
+        onDiscard={discard}
+      />
     </div>
   );
 }

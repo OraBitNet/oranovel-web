@@ -104,7 +104,7 @@ export function PasskeyManager() {
 
   return (
     <>
-      <div className={shared.row}>
+      <div id="security-passkeys" className={shared.row}>
         <div className={shared.rowText}>
           <span className={shared.rowTitle}>通行密钥</span>
           <span className={shared.rowHint}>

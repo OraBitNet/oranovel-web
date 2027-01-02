@@ -84,7 +84,7 @@ export function PasswordForm() {
 
   return (
     <>
-      <div className={styles.row}>
+      <div id="security-password" className={styles.row}>
         <div className={styles.rowText}>
           <span className={styles.rowTitle}>密码</span>
           <span className={styles.rowHint}>定期更换，并避免和其他站点重复使用同一个密码。</span>

@@ -45,7 +45,7 @@ export function TwoFactorPanel() {
 
   return (
     <>
-      <div className={shared.row}>
+      <div id="security-two-factor" className={shared.row}>
         <div className={shared.rowText}>
           <span className={shared.rowTitle}>两步验证</span>
           <span className={shared.rowHint}>

@@ -24,7 +24,10 @@ export default function SettingsSecurityPage() {
         <PasswordForm />
         <TwoFactorPanel />
         <PasskeyManager />
-        <div className={`${styles.groupBody} ${styles.divided}`}>
+        <div
+          id="security-sessions"
+          className={`${styles.groupBody} ${styles.divided}`}
+        >
           <h3 className={styles.subheading}>登录设备</h3>
           <SessionsPanel />
         </div>
