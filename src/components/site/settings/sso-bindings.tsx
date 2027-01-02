@@ -41,7 +41,7 @@ export function SsoBindings({ options }: { options: AuthOptions }) {
   const bound = new Set(bindings.data?.items ?? []);
 
   return (
-    <div className={styles.wrap}>
+    <div id="connection-sso" className={styles.wrap}>
       {bindings.isPending ? (
         <Skeleton lines={2} label="正在载入绑定状态" />
       ) : bindings.isError ? (

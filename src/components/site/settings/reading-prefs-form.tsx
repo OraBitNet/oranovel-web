@@ -3,10 +3,7 @@
 import { useId, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { ActionButton } from "@/components/uiora/action-button/action-button";
 import { Alert } from "@/components/uiora/alert/alert";
-import { Button } from "@/components/uiora/button/button";
-import { Kbd } from "@/components/uiora/kbd/kbd";
 import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { Slider } from "@/components/uiora/slider/slider";
@@ -20,6 +17,7 @@ import {
   type ReaderPrefs,
   type ReaderTheme,
 } from "../reader/reader-prefs";
+import { SettingsSaveDock } from "./settings-save-dock";
 import styles from "./settings.module.css";
 
 /**
@@ -77,10 +75,10 @@ function countChanges(a: ReaderPrefs, b: ReaderPrefs) {
 
 function ReadingPrefsEditor({ initial }: { initial: ReaderPrefs }) {
   const id = useId();
-  const saveButtonId = `${id}-save`;
   const [prefs, setPrefs] = useState<ReaderPrefs>(initial);
   const [baseline, setBaseline] = useState<ReaderPrefs>(initial);
   const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
 
   const changes = countChanges(prefs, baseline);
 
@@ -91,77 +89,142 @@ function ReadingPrefsEditor({ initial }: { initial: ReaderPrefs }) {
       cacheReaderPrefs(next);
       setBaseline(next);
       setError("");
+      setSaved(true);
+    },
+    onError: (err) => {
+      setSaved(false);
+      setError(err instanceof Error ? err.message : "保存失败，请稍后重试");
     },
   });
 
   function update(patch: Partial<ReaderPrefs>) {
     setPrefs((current) => ({ ...current, ...patch }));
     setError("");
+    setSaved(false);
+  }
+
+  function submit() {
+    if (changes === 0 || save.isPending) return;
+    setSaved(false);
+    setError("");
+    save.mutate(prefs);
+  }
+
+  function discard() {
+    setPrefs({ ...baseline });
+    setError("");
+    setSaved(false);
+  }
+
+  function reset() {
+    setPrefs({ ...READER_PREFS_DEFAULT });
+    setError("");
+    setSaved(false);
   }
 
   return (
     <div className={styles.section}>
       <div className={styles.stack}>
-        <Slider
-          label="字号"
-          min={15}
-          max={26}
-          step={1}
-          value={prefs.fontSize}
-          format={(value) => `${value}px`}
-          onValueChange={(value) => update({ fontSize: value })}
-        />
-        <Slider
-          label="行高"
-          min={1.5}
-          max={2.6}
-          step={0.05}
-          value={prefs.lineHeight}
-          format={(value) => value.toFixed(2)}
-          onValueChange={(value) => update({ lineHeight: value })}
-        />
-        <Slider
-          label="栏宽"
-          min={560}
-          max={980}
-          step={20}
-          value={prefs.measure}
-          format={(value) => `${value}px`}
-          onValueChange={(value) => update({ measure: value })}
-        />
-        <SegmentedControl
-          label="字体"
-          options={FONTS}
-          value={prefs.font}
-          onValueChange={(value) => update({ font: value as ReaderFont })}
-        />
-        <SegmentedControl
-          label="主题"
-          options={THEMES}
-          value={prefs.theme}
-          onValueChange={(value) => update({ theme: value as ReaderTheme })}
-        />
+        <div
+          id="reading-font-size"
+          className={styles.controlBlock}
+          data-dirty={prefs.fontSize !== baseline.fontSize || undefined}
+        >
+          <Slider
+            label="字号"
+            min={15}
+            max={26}
+            step={1}
+            value={prefs.fontSize}
+            format={(value) => `${value}px`}
+            onValueChange={(value) => update({ fontSize: value })}
+          />
+        </div>
+        <div
+          id="reading-line-height"
+          className={styles.controlBlock}
+          data-dirty={prefs.lineHeight !== baseline.lineHeight || undefined}
+        >
+          <Slider
+            label="行高"
+            min={1.5}
+            max={2.6}
+            step={0.05}
+            value={prefs.lineHeight}
+            format={(value) => value.toFixed(2)}
+            onValueChange={(value) => update({ lineHeight: value })}
+          />
+        </div>
+        <div
+          id="reading-measure"
+          className={styles.controlBlock}
+          data-dirty={prefs.measure !== baseline.measure || undefined}
+        >
+          <Slider
+            label="栏宽"
+            min={560}
+            max={980}
+            step={20}
+            value={prefs.measure}
+            format={(value) => `${value}px`}
+            onValueChange={(value) => update({ measure: value })}
+          />
+        </div>
+        <div
+          id="reading-font"
+          className={styles.controlBlock}
+          data-dirty={prefs.font !== baseline.font || undefined}
+        >
+          <SegmentedControl
+            label="字体"
+            options={FONTS}
+            value={prefs.font}
+            onValueChange={(value) => update({ font: value as ReaderFont })}
+          />
+        </div>
+        <div
+          id="reading-theme"
+          className={styles.controlBlock}
+          data-dirty={prefs.theme !== baseline.theme || undefined}
+        >
+          <SegmentedControl
+            label="主题"
+            options={THEMES}
+            value={prefs.theme}
+            onValueChange={(value) => update({ theme: value as ReaderTheme })}
+          />
+        </div>
       </div>
 
       <div className={styles.group}>
-        {TOGGLES.map((item) => (
-          <div key={item.key} className={styles.row}>
-            <div className={styles.rowText}>
-              <span id={`${id}-${item.key}`} className={styles.rowTitle}>
-                {item.title}
-              </span>
-              <span id={`${id}-${item.key}-hint`} className={styles.rowHint}>
-                {item.hint}
-              </span>
+        {TOGGLES.map((item) => {
+          const dirty = prefs[item.key] !== baseline[item.key];
+          return (
+            <div
+              key={item.key}
+              id={`reading-${item.key}`}
+              className={styles.row}
+              data-dirty={dirty || undefined}
+            >
+              <div className={styles.rowText}>
+                <span id={`${id}-${item.key}`} className={styles.rowTitle}>
+                  {item.title}
+                </span>
+                <span id={`${id}-${item.key}-hint`} className={styles.rowHint}>
+                  {item.hint}
+                </span>
+              </div>
+              <Switch
+                aria-labelledby={`${id}-${item.key}`}
+                aria-describedby={`${id}-${item.key}-hint`}
+                checked={prefs[item.key]}
+                onCheckedChange={(on) =>
+                  update({ [item.key]: on } as Partial<ReaderPrefs>)
+                }
+              />
             </div>
-            <Switch
-              aria-labelledby={`${id}-${item.key}`}
-              aria-describedby={`${id}-${item.key}-hint`}
-              checked={prefs[item.key]}
-              onCheckedChange={(on) => update({ [item.key]: on } as Partial<ReaderPrefs>)}
-            />
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {error ? (
@@ -170,58 +233,18 @@ function ReadingPrefsEditor({ initial }: { initial: ReaderPrefs }) {
         </Alert>
       ) : null}
 
-      <div className={styles.actionBar}>
-        <p className={styles.actionStatus} role="status">
-          {changes > 0 ? `${changes} 项更改未保存` : "阅读偏好已同步"}
-        </p>
-        <div className={styles.actions}>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            disabled={save.isPending}
-            onClick={() => setPrefs({ ...READER_PREFS_DEFAULT })}
-          >
-            恢复默认
-          </Button>
-          {changes > 0 ? (
-            <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                disabled={save.isPending}
-                onClick={() => {
-                  setPrefs({ ...baseline });
-                  setError("");
-                }}
-              >
-                放弃更改
-              </Button>
-              <Kbd
-                keys="mod+s"
-                size="sm"
-                listen
-                onTrigger={() => document.getElementById(saveButtonId)?.click()}
-              />
-            </>
-          ) : null}
-          <ActionButton
-            id={saveButtonId}
-            label="保存偏好"
-            pendingLabel="正在保存"
-            successLabel="偏好已保存"
-            disabled={changes === 0}
-            onAction={async () => {
-              setError("");
-              await save.mutateAsync(prefs);
-            }}
-            onActionError={(err) =>
-              setError(err instanceof Error ? err.message : "保存失败，请稍后重试")
-            }
-          />
-        </div>
-      </div>
+      <SettingsSaveDock
+        count={changes}
+        saving={save.isPending}
+        saved={saved}
+        onSavedDismiss={() => setSaved(false)}
+        saveLabel="保存偏好"
+        savedLabel="阅读偏好已保存"
+        resetLabel="恢复默认"
+        onReset={reset}
+        onSave={submit}
+        onDiscard={discard}
+      />
     </div>
   );
 }

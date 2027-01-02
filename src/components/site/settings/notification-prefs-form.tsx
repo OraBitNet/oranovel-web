@@ -3,15 +3,13 @@
 import { useId, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { ActionButton } from "@/components/uiora/action-button/action-button";
 import { Alert } from "@/components/uiora/alert/alert";
 import { Badge } from "@/components/uiora/badge/badge";
-import { Button } from "@/components/uiora/button/button";
-import { Kbd } from "@/components/uiora/kbd/kbd";
 import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { Switch } from "@/components/uiora/switch/switch";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type NotificationPrefs } from "@/lib/api/site";
+import { SettingsSaveDock } from "./settings-save-dock";
 import styles from "./settings.module.css";
 
 /**
@@ -81,10 +79,10 @@ export function NotificationPrefsForm() {
 
 function NotificationPrefsEditor({ initial }: { initial: NotificationPrefs }) {
   const id = useId();
-  const saveButtonId = `${id}-save`;
   const [prefs, setPrefs] = useState(initial);
   const [baseline, setBaseline] = useState(initial);
   const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
 
   const changes = countChanges(prefs, baseline);
 
@@ -93,39 +91,67 @@ function NotificationPrefsEditor({ initial }: { initial: NotificationPrefs }) {
     onSuccess: (_res, next) => {
       setBaseline(next);
       setError("");
+      setSaved(true);
+    },
+    onError: (err) => {
+      setSaved(false);
+      setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试");
     },
   });
 
   function update(patch: Partial<NotificationPrefs>) {
     setPrefs((current) => ({ ...current, ...patch }));
     setError("");
+    setSaved(false);
+  }
+
+  function submit() {
+    if (changes === 0 || save.isPending) return;
+    setSaved(false);
+    setError("");
+    save.mutate(prefs);
+  }
+
+  function discard() {
+    setPrefs({ ...baseline, types: { ...baseline.types } });
+    setError("");
+    setSaved(false);
   }
 
   return (
     <div className={styles.section}>
       <div className={styles.group}>
-        {CATEGORIES.map((item) => (
-          <div key={item.key} className={styles.row}>
-            <div className={styles.rowText}>
-              <span id={`${id}-${item.key}`} className={styles.rowTitle}>
-                {item.title}
-              </span>
-              <span id={`${id}-${item.key}-hint`} className={styles.rowHint}>
-                {item.hint}
-              </span>
+        {CATEGORIES.map((item) => {
+          const dirty =
+            (prefs.types[item.key] ?? true) !== (baseline.types[item.key] ?? true);
+          return (
+            <div
+              key={item.key}
+              id={`notification-${item.key}`}
+              className={styles.row}
+              data-dirty={dirty || undefined}
+            >
+              <div className={styles.rowText}>
+                <span id={`${id}-${item.key}`} className={styles.rowTitle}>
+                  {item.title}
+                </span>
+                <span id={`${id}-${item.key}-hint`} className={styles.rowHint}>
+                  {item.hint}
+                </span>
+              </div>
+              <Switch
+                aria-labelledby={`${id}-${item.key}`}
+                aria-describedby={`${id}-${item.key}-hint`}
+                checked={prefs.types[item.key] ?? true}
+                onCheckedChange={(on) =>
+                  update({ types: { ...prefs.types, [item.key]: on } })
+                }
+              />
             </div>
-            <Switch
-              aria-labelledby={`${id}-${item.key}`}
-              aria-describedby={`${id}-${item.key}-hint`}
-              checked={prefs.types[item.key] ?? true}
-              onCheckedChange={(on) =>
-                update({ types: { ...prefs.types, [item.key]: on } })
-              }
-            />
-          </div>
-        ))}
+          );
+        })}
         {/* 签约类通知涉及合同效力（待签署、审核结果、到期提醒），固定送达、不提供开关。 */}
-        <div className={styles.row}>
+        <div id="notification-contract" className={styles.row}>
           <div className={styles.rowText}>
             <span className={styles.rowTitle}>签约与合同</span>
             <span className={styles.rowHint}>
@@ -134,7 +160,11 @@ function NotificationPrefsEditor({ initial }: { initial: NotificationPrefs }) {
           </div>
           <Badge tone="neutral">不可关闭</Badge>
         </div>
-        <div className={styles.row}>
+        <div
+          id="notification-email"
+          className={styles.row}
+          data-dirty={prefs.email !== baseline.email || undefined}
+        >
           <div className={styles.rowText}>
             <span id={`${id}-email`} className={styles.rowTitle}>
               邮件通知
@@ -158,49 +188,16 @@ function NotificationPrefsEditor({ initial }: { initial: NotificationPrefs }) {
         </Alert>
       ) : null}
 
-      <div className={styles.actionBar}>
-        <p className={styles.actionStatus} role="status">
-          {changes > 0 ? `${changes} 项更改未保存` : "通知设置已同步"}
-        </p>
-        <div className={styles.actions}>
-          {changes > 0 ? (
-            <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                disabled={save.isPending}
-                onClick={() => {
-                  setPrefs({ ...baseline, types: { ...baseline.types } });
-                  setError("");
-                }}
-              >
-                放弃更改
-              </Button>
-              <Kbd
-                keys="mod+s"
-                size="sm"
-                listen
-                onTrigger={() => document.getElementById(saveButtonId)?.click()}
-              />
-            </>
-          ) : null}
-          <ActionButton
-            id={saveButtonId}
-            label="保存通知设置"
-            pendingLabel="正在保存"
-            successLabel="通知设置已保存"
-            disabled={changes === 0}
-            onAction={async () => {
-              setError("");
-              await save.mutateAsync(prefs);
-            }}
-            onActionError={(err) =>
-              setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试")
-            }
-          />
-        </div>
-      </div>
+      <SettingsSaveDock
+        count={changes}
+        saving={save.isPending}
+        saved={saved}
+        onSavedDismiss={() => setSaved(false)}
+        saveLabel="保存通知设置"
+        savedLabel="通知设置已保存"
+        onSave={submit}
+        onDiscard={discard}
+      />
     </div>
   );
 }

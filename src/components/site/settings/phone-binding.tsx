@@ -50,7 +50,7 @@ export function PhoneBinding({
 
   return (
     <div className={styles.wrap}>
-      <div className={styles.row}>
+      <div id="connection-phone" className={styles.row}>
         <Smartphone size={16} strokeWidth={1.75} aria-hidden="true" className={styles.mark} />
         <span className={styles.main}>
           {phone ? (
