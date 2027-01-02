@@ -1,23 +1,24 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 
+import { ActionButton } from "@/components/uiora/action-button/action-button";
 import { Alert } from "@/components/uiora/alert/alert";
+import { Button } from "@/components/uiora/button/button";
 import { Input } from "@/components/uiora/input/input";
+import { Kbd } from "@/components/uiora/kbd/kbd";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type SessionUser } from "@/lib/api/site";
 import { AvatarEditor } from "./avatar-editor";
-import { SaveBar } from "./save-bar";
 import styles from "./settings.module.css";
 
 /**
  * 个人资料：头像 + 昵称、简介、个人网站。
  *
- * 草稿存在组件里，基线来自服务端；有改动时底部浮现保存条，保存成功后
- * 基线前移、保存条消失。头像不经过保存条：上传即生效，它本身就是一个
- * 独立动作。
+ * 草稿存在组件里，基线来自服务端；有改动时由本页的操作行保存。
+ * 头像上传即时生效，不参与资料草稿。
  */
 type Draft = { name: string; bio: string; website: string };
 
@@ -31,11 +32,11 @@ function normalize(user: SessionUser): Draft {
 
 export function ProfileForm({ user }: { user: SessionUser }) {
   const router = useRouter();
+  const saveButtonId = useId();
   const [baseline, setBaseline] = useState<Draft>(() => normalize(user));
   const [name, setName] = useState(baseline.name);
   const [bio, setBio] = useState(baseline.bio);
   const [website, setWebsite] = useState(baseline.website);
-  const [savedLabel, setSavedLabel] = useState("");
   const [error, setError] = useState("");
 
   const changes =
@@ -44,22 +45,17 @@ export function ProfileForm({ user }: { user: SessionUser }) {
     (website.trim() !== baseline.website ? 1 : 0);
 
   const save = useMutation({
-    mutationFn: () =>
+    mutationFn: (draft: Draft) =>
       siteAccountApi.updateProfile({
-        display_name: name.trim(),
-        bio,
-        website: website.trim(),
+        display_name: draft.name,
+        bio: draft.bio,
+        website: draft.website,
       }),
-    onSuccess: (res) => {
-      setBaseline({ name: name.trim(), bio, website: website.trim() });
-      setSavedLabel(res.message || "资料已更新");
+    onSuccess: (_res, draft) => {
+      setBaseline(draft);
       setError("");
       // 侧栏的身份卡是服务端渲染的，改完昵称/头像要让它重新取数。
       router.refresh();
-    },
-    onError: (err) => {
-      setSavedLabel("");
-      setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试");
     },
   });
 
@@ -67,23 +63,21 @@ export function ProfileForm({ user }: { user: SessionUser }) {
     setName(baseline.name);
     setBio(baseline.bio);
     setWebsite(baseline.website);
-    setSavedLabel("");
     setError("");
-  }
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (changes === 0 || save.isPending) return;
-    setError("");
-    setSavedLabel("");
-    save.mutate();
   }
 
   return (
     <div className={styles.stack}>
       <AvatarEditor name={baseline.name} src={user.avatar_url} />
 
-      <form className={styles.form} onSubmit={submit} noValidate>
+      <form
+        className={styles.form}
+        onSubmit={(event) => {
+          event.preventDefault();
+          document.getElementById(saveButtonId)?.click();
+        }}
+        noValidate
+      >
         {error ? (
           <Alert tone="danger" title="资料未保存">
             {error}
@@ -96,7 +90,7 @@ export function ProfileForm({ user }: { user: SessionUser }) {
           required
           onChange={(event) => {
             setName(event.target.value);
-            setSavedLabel("");
+            setError("");
           }}
         />
         <Input
@@ -106,7 +100,7 @@ export function ProfileForm({ user }: { user: SessionUser }) {
           maxLength={500}
           onChange={(event) => {
             setBio(event.target.value);
-            setSavedLabel("");
+            setError("");
           }}
         />
         <Input
@@ -116,24 +110,56 @@ export function ProfileForm({ user }: { user: SessionUser }) {
           value={website}
           onChange={(event) => {
             setWebsite(event.target.value);
-            setSavedLabel("");
+            setError("");
           }}
         />
+
+        <div className={styles.actionBar}>
+          <p className={styles.actionStatus} role="status">
+            {changes > 0 ? `${changes} 项更改未保存` : "个人资料已同步"}
+          </p>
+          <div className={styles.actions}>
+            {changes > 0 ? (
+              <>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={save.isPending}
+                  onClick={discard}
+                >
+                  放弃更改
+                </Button>
+                <Kbd
+                  keys="mod+s"
+                  size="sm"
+                  listen
+                  onTrigger={() => document.getElementById(saveButtonId)?.click()}
+                />
+              </>
+            ) : null}
+            <ActionButton
+              id={saveButtonId}
+              type="button"
+              label="保存资料"
+              pendingLabel="正在保存"
+              successLabel="资料已保存"
+              disabled={changes === 0}
+              onAction={async () => {
+                setError("");
+                await save.mutateAsync({
+                  name: name.trim(),
+                  bio,
+                  website: website.trim(),
+                });
+              }}
+              onActionError={(err) =>
+                setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试")
+              }
+            />
+          </div>
+        </div>
       </form>
-
-      {savedLabel ? (
-        <p className={styles.notice} role="status">
-          {savedLabel}
-        </p>
-      ) : null}
-
-      <SaveBar
-        count={changes}
-        saving={save.isPending}
-        saveLabel="保存资料"
-        onSave={() => save.mutate()}
-        onDiscard={discard}
-      />
     </div>
   );
 }

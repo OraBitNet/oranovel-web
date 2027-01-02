@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 import { Avatar } from "@/components/uiora/avatar/avatar";
+import { Button } from "@/components/uiora/button/button";
 import { mediaUrl } from "@/lib/site";
 import type { SessionUser } from "@/lib/api/site";
 import styles from "./settings.module.css";
@@ -27,7 +27,6 @@ const SECTIONS = [
 
 export function SettingsShell({ user, children }: { user: SessionUser; children: ReactNode }) {
   const pathname = usePathname() ?? "";
-  const reduce = useReducedMotion() ?? false;
   const name = user.display_name || user.username;
 
   return (
@@ -45,24 +44,17 @@ export function SettingsShell({ user, children }: { user: SessionUser; children:
           {SECTIONS.map((section) => {
             const active = pathname === section.href;
             return (
-              <Link
+              <Button
                 key={section.href}
-                href={section.href}
+                asChild
+                variant={active ? "secondary" : "ghost"}
+                size="sm"
                 className={styles.navLink}
-                aria-current={active ? "page" : undefined}
               >
-                {/* 选中底色在分区间滑动：同一个 layoutId 让 Motion 接管位置，
-                    不 measure、不在 resize 时手动对齐。 */}
-                {active ? (
-                  <motion.span
-                    layoutId="settings-nav-marker"
-                    className={styles.navMarker}
-                    aria-hidden="true"
-                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 42 }}
-                  />
-                ) : null}
-                <span className={styles.navLabel}>{section.label}</span>
-              </Link>
+                <Link href={section.href} aria-current={active ? "page" : undefined}>
+                  {section.label}
+                </Link>
+              </Button>
             );
           })}
         </nav>

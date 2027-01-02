@@ -135,9 +135,12 @@ export function PasswordForm() {
               value={confirm}
               onChange={(event) => setConfirm(event.target.value)}
               aria-invalid={mismatch || undefined}
+              aria-describedby={mismatch ? "password-mismatch" : undefined}
               required
             />
-            {mismatch ? <p className={styles.notice}>两次输入的新密码不一致。</p> : null}
+            {mismatch ? (
+              <Alert id="password-mismatch" tone="danger" title="两次输入的新密码不一致" />
+            ) : null}
             <div className={styles.actions}>
               <Button type="submit" loading={save.isPending} disabled={!canSubmit}>
                 更新密码

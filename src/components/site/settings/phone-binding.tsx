@@ -52,7 +52,15 @@ export function PhoneBinding({
     <div className={styles.wrap}>
       <div className={styles.row}>
         <Smartphone size={16} strokeWidth={1.75} aria-hidden="true" className={styles.mark} />
-        <span className={styles.main}>{phone ? maskPhone(phone) : "未绑定"}</span>
+        <span className={styles.main}>
+          {phone ? (
+            maskPhone(phone)
+          ) : (
+            <Badge tone="neutral" size="sm">
+              未绑定
+            </Badge>
+          )}
+        </span>
         {phone ? (
           <Badge tone={verified ? "success" : "neutral"} size="sm">
             {verified ? "已验证" : "未验证"}

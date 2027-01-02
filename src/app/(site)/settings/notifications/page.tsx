@@ -13,7 +13,7 @@ export default function SettingsNotificationsPage() {
       <h2 id="settings-notifications" className={styles.heading}>
         通知
       </h2>
-      <p className={styles.lead}>选择要接收的站内信类型，开关即时生效。</p>
+      <p className={styles.lead}>选择要接收的站内信类型，调整后统一保存生效。</p>
       <NotificationPrefsForm />
     </section>
   );
