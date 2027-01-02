@@ -16,6 +16,7 @@ import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type TFASetup, type TFAState } from "@/lib/api/site";
 import { timeText } from "@/lib/site";
+import { useAppToast } from "@/lib/toast/app-toast";
 import shared from "./settings.module.css";
 import styles from "./security.module.css";
 
@@ -29,8 +30,8 @@ import styles from "./security.module.css";
  * 密钥与备用码都只出现在 setup 的响应里，因此离开这一步就只能重新生成；
  * 界面不缓存、不回读，也不提供「稍后再看」。
  *
- * 这是 uiora 的 two-factor-setup 区块的等价实现：同一张卡片内切换步骤，
- * 扫码区在窄屏上堆叠，验证码用 OTP 输入，备用码可复制或下载。
+ * 四步流程使用 uiora Dialog 承载：扫码区在窄屏上堆叠，验证码用 OTP
+ * 输入，备用码可复制或下载。当前注册表没有更上层的两步验证区块。
  */
 export function TwoFactorPanel() {
   const [open, setOpen] = useState(false);
@@ -86,12 +87,12 @@ export function TwoFactorPanel() {
 type Stage = "idle" | "scan" | "verify" | "backup";
 
 function TwoFactorFlow({ state, onChanged }: { state: TFAState; onChanged: () => void }) {
+  const toast = useAppToast();
   const [stage, setStage] = useState<Stage>("idle");
   const [setup, setSetup] = useState<TFASetup | null>(null);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [codesSaved, setCodesSaved] = useState(false);
-  const [notice, setNotice] = useState("");
 
   const [disabling, setDisabling] = useState(false);
   const [disableCode, setDisableCode] = useState("");
@@ -106,7 +107,6 @@ function TwoFactorFlow({ state, onChanged }: { state: TFAState; onChanged: () =>
       setCode("");
       setError("");
       setCodesSaved(false);
-      setNotice("");
     },
     onError: (err) => setError(err instanceof ApiError ? err.message : "生成密钥失败，请稍后重试"),
   });
@@ -134,7 +134,7 @@ function TwoFactorFlow({ state, onChanged }: { state: TFAState; onChanged: () =>
     onSuccess: () => {
       setStage("idle");
       setSetup(null);
-      setNotice("两步验证已开启");
+      toast.success("两步验证已开启");
       onChanged();
     },
     onError: (err) => setError(err instanceof ApiError ? err.message : "开启失败，请稍后重试"),
@@ -146,7 +146,7 @@ function TwoFactorFlow({ state, onChanged }: { state: TFAState; onChanged: () =>
       setDisabling(false);
       setDisableCode("");
       setDisableError("");
-      setNotice("两步验证已关闭");
+      toast.success("两步验证已关闭");
       onChanged();
     },
     onError: (err) => {
@@ -174,11 +174,6 @@ function TwoFactorFlow({ state, onChanged }: { state: TFAState; onChanged: () =>
         </div>
         <p className={styles.hint}>登录时除密码外，还需要输入验证器里的六位动态码或一个备用码。</p>
 
-        {notice ? (
-          <p className={styles.notice} role="status">
-            {notice}
-          </p>
-        ) : null}
         {disableError ? (
           <Alert tone="danger" title="未关闭">
             {disableError}
@@ -245,11 +240,6 @@ function TwoFactorFlow({ state, onChanged }: { state: TFAState; onChanged: () =>
           用验证器 App（Google Authenticator、1Password、Microsoft Authenticator 等）扫描二维码，
           之后每次登录都要再输入一个六位动态码。
         </p>
-        {notice ? (
-          <p className={styles.notice} role="status">
-            {notice}
-          </p>
-        ) : null}
         {error ? (
           <Alert tone="danger" title="未能开始设置">
             {error}

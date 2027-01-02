@@ -3,7 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
+import { Alert } from "@/components/uiora/alert/alert";
 import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
 import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
 import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { ApiError } from "@/lib/api/client";
@@ -40,40 +42,48 @@ export function SsoBindings({ options }: { options: AuthOptions }) {
 
   return (
     <div className={styles.wrap}>
-      {bindings.isPending ? <Skeleton lines={2} label="正在载入绑定状态" /> : null}
-
-      <ul className={styles.rows}>
-        {providers.map((provider) => {
-          const isBound = bound.has(provider);
-          return (
-            <li key={provider} className={styles.row}>
-              <span className={styles.mark}>{providerMark(provider)}</span>
-              <span className={styles.name}>{providerLabel(provider)}</span>
-              {isBound ? (
-                <>
-                  <Badge tone="success" size="sm">
-                    已绑定
-                  </Badge>
-                  <UnbindButton
-                    provider={provider}
-                    onDone={() => {
-                      void bindings.refetch();
-                      router.refresh();
-                    }}
-                  />
-                </>
-              ) : (
-                <>
-                  <span className={styles.hint}>未绑定</span>
-                  <a className={styles.bindLink} href={oauthBindURL(provider, "/settings/connections")}>
-                    绑定
-                  </a>
-                </>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      {bindings.isPending ? (
+        <Skeleton lines={2} label="正在载入绑定状态" />
+      ) : bindings.isError ? (
+        <Alert tone="danger" title="无法读取第三方绑定">
+          绑定状态暂时不可用，请稍后刷新页面重试。
+        </Alert>
+      ) : (
+        <ul className={styles.rows}>
+          {providers.map((provider) => {
+            const isBound = bound.has(provider);
+            return (
+              <li key={provider} className={styles.row}>
+                <span className={styles.mark}>{providerMark(provider)}</span>
+                <span className={styles.name}>{providerLabel(provider)}</span>
+                {isBound ? (
+                  <>
+                    <Badge tone="success" size="sm">
+                      已绑定
+                    </Badge>
+                    <UnbindButton
+                      provider={provider}
+                      onDone={() => {
+                        void bindings.refetch();
+                        router.refresh();
+                      }}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <Badge tone="neutral" size="sm">
+                      未绑定
+                    </Badge>
+                    <Button asChild variant="secondary" size="sm">
+                      <a href={oauthBindURL(provider, "/settings/connections")}>绑定</a>
+                    </Button>
+                  </>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

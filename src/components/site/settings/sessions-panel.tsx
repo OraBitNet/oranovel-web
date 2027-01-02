@@ -1,10 +1,12 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { MonitorSmartphone } from "lucide-react";
 
 import { Alert } from "@/components/uiora/alert/alert";
 import { Badge } from "@/components/uiora/badge/badge";
 import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
 import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi } from "@/lib/api/site";
@@ -77,14 +79,13 @@ export function SessionsPanel() {
         ) : null}
       </div>
 
-      {revoke.isError || revokeOthers.isError ? (
-        <Alert tone="danger" title="操作未完成">
-          {((revoke.error ?? revokeOthers.error) as Error)?.message || "请稍后重试。"}
-        </Alert>
-      ) : null}
-
       {items.length === 0 ? (
-        <p className={styles.hint}>没有找到活跃的登录会话。</p>
+        <EmptyState
+          title="没有活跃的登录设备"
+          description="当前账号没有可用于登录的会话。再次登录后，这里会显示设备与有效期。"
+          icon={<MonitorSmartphone size={24} strokeWidth={1.75} aria-hidden="true" />}
+          label="登录设备"
+        />
       ) : (
         <ul className={styles.devices}>
           {items.map((item) => (

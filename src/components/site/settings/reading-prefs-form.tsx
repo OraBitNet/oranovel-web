@@ -3,8 +3,10 @@
 import { useId, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
+import { ActionButton } from "@/components/uiora/action-button/action-button";
 import { Alert } from "@/components/uiora/alert/alert";
 import { Button } from "@/components/uiora/button/button";
+import { Kbd } from "@/components/uiora/kbd/kbd";
 import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { Slider } from "@/components/uiora/slider/slider";
@@ -18,7 +20,6 @@ import {
   type ReaderPrefs,
   type ReaderTheme,
 } from "../reader/reader-prefs";
-import { SaveBar } from "./save-bar";
 import styles from "./settings.module.css";
 
 /**
@@ -76,9 +77,9 @@ function countChanges(a: ReaderPrefs, b: ReaderPrefs) {
 
 function ReadingPrefsEditor({ initial }: { initial: ReaderPrefs }) {
   const id = useId();
+  const saveButtonId = `${id}-save`;
   const [prefs, setPrefs] = useState<ReaderPrefs>(initial);
   const [baseline, setBaseline] = useState<ReaderPrefs>(initial);
-  const [savedLabel, setSavedLabel] = useState("");
   const [error, setError] = useState("");
 
   const changes = countChanges(prefs, baseline);
@@ -89,18 +90,13 @@ function ReadingPrefsEditor({ initial }: { initial: ReaderPrefs }) {
     onSuccess: (_res, next) => {
       cacheReaderPrefs(next);
       setBaseline(next);
-      setSavedLabel("已保存");
       setError("");
-    },
-    onError: (err) => {
-      setSavedLabel("");
-      setError(err instanceof Error ? err.message : "保存失败，请稍后重试");
     },
   });
 
   function update(patch: Partial<ReaderPrefs>) {
     setPrefs((current) => ({ ...current, ...patch }));
-    setSavedLabel("");
+    setError("");
   }
 
   return (
@@ -174,35 +170,58 @@ function ReadingPrefsEditor({ initial }: { initial: ReaderPrefs }) {
         </Alert>
       ) : null}
 
-      <div className={styles.actions}>
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={() => {
-            setPrefs({ ...READER_PREFS_DEFAULT });
-            setSavedLabel("");
-          }}
-        >
-          恢复默认
-        </Button>
-      </div>
-
-      {savedLabel ? (
-        <p className={styles.notice} role="status">
-          {savedLabel}
+      <div className={styles.actionBar}>
+        <p className={styles.actionStatus} role="status">
+          {changes > 0 ? `${changes} 项更改未保存` : "阅读偏好已同步"}
         </p>
-      ) : null}
-
-      <SaveBar
-        count={changes}
-        saving={save.isPending}
-        saveLabel="保存偏好"
-        onSave={() => save.mutate(prefs)}
-        onDiscard={() => {
-          setPrefs({ ...baseline });
-          setSavedLabel("");
-        }}
-      />
+        <div className={styles.actions}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={save.isPending}
+            onClick={() => setPrefs({ ...READER_PREFS_DEFAULT })}
+          >
+            恢复默认
+          </Button>
+          {changes > 0 ? (
+            <>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={save.isPending}
+                onClick={() => {
+                  setPrefs({ ...baseline });
+                  setError("");
+                }}
+              >
+                放弃更改
+              </Button>
+              <Kbd
+                keys="mod+s"
+                size="sm"
+                listen
+                onTrigger={() => document.getElementById(saveButtonId)?.click()}
+              />
+            </>
+          ) : null}
+          <ActionButton
+            id={saveButtonId}
+            label="保存偏好"
+            pendingLabel="正在保存"
+            successLabel="偏好已保存"
+            disabled={changes === 0}
+            onAction={async () => {
+              setError("");
+              await save.mutateAsync(prefs);
+            }}
+            onActionError={(err) =>
+              setError(err instanceof Error ? err.message : "保存失败，请稍后重试")
+            }
+          />
+        </div>
+      </div>
     </div>
   );
 }

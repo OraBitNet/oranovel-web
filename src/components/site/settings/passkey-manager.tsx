@@ -8,7 +8,9 @@ import { FingerprintPattern, Trash2 } from "lucide-react";
 import { Alert } from "@/components/uiora/alert/alert";
 import { Button } from "@/components/uiora/button/button";
 import { Dialog, DialogContent } from "@/components/uiora/dialog/dialog";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
 import { Input } from "@/components/uiora/input/input";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { request } from "@/lib/api/client";
 import { timeText } from "@/lib/site";
@@ -50,7 +52,6 @@ export function PasskeyManager() {
   const [open, setOpen] = useState(false);
   const [label, setLabel] = useState("");
   const [bindError, setBindError] = useState("");
-  const [error, setError] = useState("");
   // 能力检测由 useSyncExternalStore 在挂载后切换，服务端恒为 false。
   const supported = usePasskeySupported();
 
@@ -88,14 +89,18 @@ export function PasskeyManager() {
     mutationFn: (id: number) =>
       request(`/user/me/passkey/${id}`, { method: "DELETE", site: true }),
     onSuccess: () => {
-      setError("");
       toast.success("已解绑");
       void list.refetch();
     },
-    onError: (err) => setError(err instanceof ApiError ? err.message : "解绑失败"),
+    onError: (err) => toast.apiError(err, "解绑失败，请稍后重试"),
   });
 
   const items = list.data?.items ?? [];
+
+  function startBinding() {
+    setBindError("");
+    setOpen(true);
+  }
 
   return (
     <>
@@ -108,63 +113,65 @@ export function PasskeyManager() {
               : "当前浏览器不支持通行密钥（WebAuthn），换用新版 Chrome、Safari 或 Edge 即可绑定。"}
           </span>
         </div>
-        {supported ? (
+        {supported && items.length > 0 ? (
           <Button
             variant="secondary"
             size="sm"
             disabled={items.length >= 10}
-            onClick={() => {
-              setBindError("");
-              setOpen(true);
-            }}
+            onClick={startBinding}
           >
             绑定设备
           </Button>
         ) : null}
       </div>
 
-      {items.length > 0 ? (
-        <div className={styles.list}>
-          <ul className={styles.deviceList}>
-            {items.map((item) => (
-              <li key={item.id} className={styles.device}>
-                <FingerprintPattern
-                  size={16}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                  className={styles.deviceIcon}
-                />
-                <span className={styles.deviceMain}>
-                  <span className={styles.deviceName}>{item.label || "通行密钥"}</span>
-                  <span className={styles.hint}>
-                    绑定于 {timeText(item.created_at)}
-                    {item.last_used_at ? ` · 最近使用 ${timeText(item.last_used_at)}` : " · 尚未使用"}
-                  </span>
+      {supported && list.isPending ? (
+        <Skeleton lines={2} label="正在载入通行密钥" />
+      ) : list.isError ? (
+        <Alert tone="danger" title="无法读取通行密钥">
+          检查网络后刷新页面重试。
+        </Alert>
+      ) : items.length > 0 ? (
+        <ul className={styles.deviceList}>
+          {items.map((item) => (
+            <li key={item.id} className={styles.device}>
+              <FingerprintPattern
+                size={16}
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className={styles.deviceMain}>
+                <span className={styles.deviceName}>{item.label || "通行密钥"}</span>
+                <span className={styles.hint}>
+                  绑定于 {timeText(item.created_at)}
+                  {item.last_used_at ? ` · 最近使用 ${timeText(item.last_used_at)}` : " · 尚未使用"}
                 </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  aria-label={`解绑 ${item.label || "通行密钥"}`}
-                  loading={remove.isPending && remove.variables === item.id}
-                  onClick={() => remove.mutate(item.id)}
-                >
-                  <Trash2 size={14} strokeWidth={1.75} aria-hidden="true" />
-                  解绑
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </div>
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={`解绑 ${item.label || "通行密钥"}`}
+                loading={remove.isPending && remove.variables === item.id}
+                onClick={() => remove.mutate(item.id)}
+              >
+                <Trash2 size={14} strokeWidth={1.75} aria-hidden="true" />
+                解绑
+              </Button>
+            </li>
+          ))}
+        </ul>
       ) : supported ? (
-        <p className={`${styles.hint} ${styles.list}`}>还没有绑定通行密钥。</p>
-      ) : null}
-
-      {error ? (
-        <div className={styles.list}>
-          <Alert tone="danger" title="操作未完成">
-            {error}
-          </Alert>
-        </div>
+        <EmptyState
+          title="还没有通行密钥"
+          description="绑定后可以使用指纹、面容或设备 PIN 登录，不用记密码。"
+          icon={<FingerprintPattern size={24} strokeWidth={1.75} aria-hidden="true" />}
+          action={
+            <Button variant="secondary" size="sm" onClick={startBinding}>
+              绑定设备
+            </Button>
+          }
+          label="通行密钥"
+        />
       ) : null}
 
       <Dialog

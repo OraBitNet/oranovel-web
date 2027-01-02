@@ -81,7 +81,6 @@ export function PhoneCodeDialog({
   const [newCodeError, setNewCodeError] = useState("");
   const [currentCodeError, setCurrentCodeError] = useState("");
   const [blockError, setBlockError] = useState("");
-  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState<null | "send" | "submit">(null);
 
   const currentCountdown = useCountdown(sms.cooldown, currentSent);
@@ -90,7 +89,6 @@ export function PhoneCodeDialog({
   const newCodeRef = useRef<HTMLDivElement>(null);
 
   const newValid = /^1[3-9]\d{9}$/.test(newPhone.trim());
-  const changeToNew = mode === "change" && stage === "new";
 
   const description =
     mode === "bind"
@@ -137,7 +135,6 @@ export function PhoneCodeDialog({
         setStage("current");
         setCurrentSent(false);
         setCurrentCode("");
-        setNotice("");
         currentCountdown.stop();
         setCurrentCodeError(err.message);
         focusCode(currentCodeRef);
@@ -173,7 +170,6 @@ export function PhoneCodeDialog({
     if (target === "new" && !newValid) return;
     setBusy("send");
     setBlockError("");
-    setNotice("");
     if (target === "current") setCurrentCodeError("");
     else {
       setNewError("");
@@ -197,7 +193,7 @@ export function PhoneCodeDialog({
         newCountdown.start(cooldown);
         focusCode(newCodeRef);
       }
-      setNotice(`验证码已发送至 ${to}`);
+      toast.info(`验证码已发送至 ${to}`);
     } catch (err) {
       applyError(err, target);
     } finally {
@@ -214,7 +210,6 @@ export function PhoneCodeDialog({
     }
     setBusy("submit");
     setBlockError("");
-    setNotice("");
     try {
       const res =
         mode === "unbind"
@@ -265,7 +260,6 @@ export function PhoneCodeDialog({
                   if (value.length === 6 && !busy) {
                     if (mode === "unbind") void submit(value);
                     else {
-                      setNotice("");
                       setStage("new");
                     }
                   }
@@ -278,7 +272,6 @@ export function PhoneCodeDialog({
                   type="button"
                   disabled={currentCode.length < 6}
                   onClick={() => {
-                    setNotice("");
                     setStage("new");
                   }}
                 >
@@ -324,11 +317,6 @@ export function PhoneCodeDialog({
           </>
         ) : null}
 
-        {notice ? (
-          <p className={styles.notice} role="status">
-            {notice}
-          </p>
-        ) : null}
       </>
     );
   }
@@ -353,7 +341,6 @@ export function PhoneCodeDialog({
             setNewSent(false);
             setNewCode("");
             setNewCodeError("");
-            setNotice("");
             if (newError) setNewError("");
           }}
         />
@@ -401,7 +388,6 @@ export function PhoneCodeDialog({
                   variant="ghost"
                   size="sm"
                   onClick={() => {
-                    setNotice("");
                     setStage("current");
                   }}
                 >
@@ -423,11 +409,6 @@ export function PhoneCodeDialog({
           </div>
         )}
 
-        {notice ? (
-          <p className={styles.notice} role="status">
-            {notice}
-          </p>
-        ) : null}
       </>
     );
   }
@@ -452,10 +433,6 @@ export function PhoneCodeDialog({
           {mode === "unbind" || (mode === "change" && stage === "current")
             ? renderCurrentCodeStep()
             : renderNewPhoneStep()}
-
-          {changeToNew && !newSent && notice === "" ? (
-            <p className={styles.notice}>新号码会收到一条验证码，用它完成换绑。</p>
-          ) : null}
         </div>
       </DialogContent>
     </Dialog>

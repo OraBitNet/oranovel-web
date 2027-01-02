@@ -3,20 +3,22 @@
 import { useId, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
+import { ActionButton } from "@/components/uiora/action-button/action-button";
 import { Alert } from "@/components/uiora/alert/alert";
 import { Badge } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Kbd } from "@/components/uiora/kbd/kbd";
 import { Skeleton } from "@/components/uiora/skeleton/skeleton";
 import { Switch } from "@/components/uiora/switch/switch";
 import { ApiError } from "@/lib/api/client";
 import { siteAccountApi, type NotificationPrefs } from "@/lib/api/site";
-import { SaveBar } from "./save-bar";
 import styles from "./settings.module.css";
 
 /**
  * 通知偏好：收哪些站内信、要不要同时发邮件。
  *
- * 与个人资料一样是草稿 + 底部保存条：几个开关一起调整时，逐次提交会让
- * 中间状态也生效，读到一半的通知就发出去了。一次保存只写一份完整快照。
+ * 与个人资料一样先形成草稿：几个开关一起调整时，逐次提交会让中间状态也
+ * 生效，读到一半的通知就发出去了。一次保存只写一份完整快照。
  *
  * 只列白名单里的四类：交易结算、内容处置与签约合同的通知不可关闭，关掉
  * 不会让事情不发生，只会让用户错过。
@@ -79,29 +81,24 @@ export function NotificationPrefsForm() {
 
 function NotificationPrefsEditor({ initial }: { initial: NotificationPrefs }) {
   const id = useId();
+  const saveButtonId = `${id}-save`;
   const [prefs, setPrefs] = useState(initial);
   const [baseline, setBaseline] = useState(initial);
-  const [savedLabel, setSavedLabel] = useState("");
   const [error, setError] = useState("");
 
   const changes = countChanges(prefs, baseline);
 
   const save = useMutation({
     mutationFn: (next: NotificationPrefs) => siteAccountApi.saveNotificationPrefs(next),
-    onSuccess: (res, next) => {
+    onSuccess: (_res, next) => {
       setBaseline(next);
-      setSavedLabel(res.message || "已保存");
       setError("");
-    },
-    onError: (err) => {
-      setSavedLabel("");
-      setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试");
     },
   });
 
   function update(patch: Partial<NotificationPrefs>) {
     setPrefs((current) => ({ ...current, ...patch }));
-    setSavedLabel("");
+    setError("");
   }
 
   return (
@@ -160,22 +157,50 @@ function NotificationPrefsEditor({ initial }: { initial: NotificationPrefs }) {
           {error}
         </Alert>
       ) : null}
-      {savedLabel ? (
-        <p className={styles.notice} role="status">
-          {savedLabel}
-        </p>
-      ) : null}
 
-      <SaveBar
-        count={changes}
-        saving={save.isPending}
-        saveLabel="保存通知设置"
-        onSave={() => save.mutate(prefs)}
-        onDiscard={() => {
-          setPrefs({ ...baseline, types: { ...baseline.types } });
-          setSavedLabel("");
-        }}
-      />
+      <div className={styles.actionBar}>
+        <p className={styles.actionStatus} role="status">
+          {changes > 0 ? `${changes} 项更改未保存` : "通知设置已同步"}
+        </p>
+        <div className={styles.actions}>
+          {changes > 0 ? (
+            <>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={save.isPending}
+                onClick={() => {
+                  setPrefs({ ...baseline, types: { ...baseline.types } });
+                  setError("");
+                }}
+              >
+                放弃更改
+              </Button>
+              <Kbd
+                keys="mod+s"
+                size="sm"
+                listen
+                onTrigger={() => document.getElementById(saveButtonId)?.click()}
+              />
+            </>
+          ) : null}
+          <ActionButton
+            id={saveButtonId}
+            label="保存通知设置"
+            pendingLabel="正在保存"
+            successLabel="通知设置已保存"
+            disabled={changes === 0}
+            onAction={async () => {
+              setError("");
+              await save.mutateAsync(prefs);
+            }}
+            onActionError={(err) =>
+              setError(err instanceof ApiError ? err.message : "保存失败，请稍后重试")
+            }
+          />
+        </div>
+      </div>
     </div>
   );
 }
